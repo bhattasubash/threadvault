@@ -4,6 +4,7 @@ import {
   addPrompt,
   buildOptimizerPrompt,
   bulkUpdateChats,
+  computeTidyRank,
   createInitialState,
   deleteFolder,
   detectPlatform,
@@ -23,7 +24,7 @@ import {
 
 const STORAGE_KEY = 'tidy_state';
 const LEGACY_STORAGE_KEY = 'threadvault_state';
-// Default Whop Cloudflare Worker verification endpoint
+const THEME_KEY = 'tidy_theme';
 const DEFAULT_WHOP_VERIFY_URL = 'https://threadvault.iamsubash2064.workers.dev/api/verify';
 
 let state = createInitialState();
@@ -37,6 +38,13 @@ let editingChatId = null;
 const el = {
   planStatus: document.getElementById('planStatus'),
   openUpgradeBtn: document.getElementById('openUpgradeBtn'),
+  themeToggleBtn: document.getElementById('themeToggleBtn'),
+  openVaultBtn: document.getElementById('openVaultBtn'),
+  mascotAvatar: document.getElementById('mascotAvatar'),
+  mascotRank: document.getElementById('mascotRank'),
+  mascotPts: document.getElementById('mascotPts'),
+  pixelMeter: document.getElementById('pixelMeter'),
+  tidyPercentBadge: document.getElementById('tidyPercentBadge'),
   globalSearch: document.getElementById('globalSearch'),
   activePlatform: document.getElementById('activePlatform'),
   activeTitle: document.getElementById('activeTitle'),
@@ -66,8 +74,34 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     el.panelToast.hidden = true;
-  }, 2600);
+  }, 2400);
 }
+
+function celebrateMascot() {
+  el.mascotAvatar.classList.add('is-happy');
+  setTimeout(() => el.mascotAvatar.classList.remove('is-happy'), 420);
+}
+
+function applyTheme(theme) {
+  if (theme === 'light' || theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', theme);
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+}
+
+async function initTheme() {
+  const res = await chrome.storage.local.get(THEME_KEY);
+  applyTheme(res[THEME_KEY]);
+}
+
+el.themeToggleBtn.addEventListener('click', async () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = current ? (current === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
+  applyTheme(next);
+  await chrome.storage.local.set({ [THEME_KEY]: next });
+});
 
 async function loadState() {
   const res = await chrome.storage.local.get([STORAGE_KEY, LEGACY_STORAGE_KEY]);
@@ -84,9 +118,10 @@ async function loadState() {
   await chrome.storage.local.set({ [STORAGE_KEY]: state });
 }
 
-async function persistState(next) {
+async function persistState(next, celebrate = false) {
   state = next;
   await chrome.storage.local.set({ [STORAGE_KEY]: state });
+  if (celebrate) celebrateMascot();
   render();
 }
 
@@ -98,7 +133,7 @@ async function getActiveTab() {
 async function updateActiveTabBanner() {
   const tab = await getActiveTab();
   const platform = detectPlatform(tab?.url);
-  el.activePlatform.textContent = platform === 'other' ? 'Non-AI Tab' : platform.toUpperCase();
+  el.activePlatform.textContent = platform === 'other' ? 'TAB' : platform.toUpperCase();
   el.activeTitle.textContent = tab?.title || 'Open ChatGPT, Claude, or Gemini';
   const supported = platform !== 'other';
   el.saveCurrentChatBtn.disabled = !supported;
@@ -120,19 +155,20 @@ async function extractFromActiveTab() {
 async function sendPromptToActiveTab(text) {
   const tab = await getActiveTab();
   if (!tab?.id) {
-    showToast('Open a ChatGPT, Claude, or Gemini tab first.');
+    showToast('Open ChatGPT, Claude, or Gemini first.');
     return false;
   }
   try {
     const res = await chrome.tabs.sendMessage(tab.id, { type: 'TV_INSERT_PROMPT', text });
     if (res?.ok) {
-      showToast('Prompt inserted into active AI chat!');
+      celebrateMascot();
+      showToast('Inserted.');
       return true;
     }
   } catch {
-    // fallback handled below
+    // handled below
   }
-  showToast('Could not reach AI input box. Refresh the AI tab and try again.');
+  showToast('Refresh the AI tab and retry.');
   return false;
 }
 
@@ -155,12 +191,25 @@ function openPrintableWindow(html) {
 
 function requirePro(featureName) {
   if (state.pro?.active) return true;
-  showToast(`${featureName} is a Pro feature.`);
+  showToast(`${featureName} requires Pro.`);
   document.getElementById('upgradeDialog').showModal();
   return false;
 }
 
-// Setup light-dismiss fallback for <dialog closedby="any">
+function createEmptyCard(text) {
+  const card = document.createElement('div');
+  card.className = 'card empty-card';
+  const img = document.createElement('img');
+  img.src = '../icons/icon-48.png';
+  img.alt = '';
+  const span = document.createElement('span');
+  span.textContent = text;
+  card.appendChild(img);
+  card.appendChild(span);
+  return card;
+}
+
+// Light-dismiss fallback for <dialog closedby="any">
 for (const dlg of document.querySelectorAll('dialog')) {
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     dlg.addEventListener('click', (event) => {
@@ -178,12 +227,11 @@ for (const dlg of document.querySelectorAll('dialog')) {
 
 document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const id = btn.getAttribute('data-close-dialog');
-    document.getElementById(id)?.close();
+    document.getElementById(btn.getAttribute('data-close-dialog'))?.close();
   });
 });
 
-// Tab switching
+// Segmented Tabs
 document.querySelectorAll('.tab').forEach((tabBtn) => {
   tabBtn.addEventListener('click', () => {
     const target = tabBtn.getAttribute('data-tab');
@@ -199,6 +247,19 @@ document.querySelectorAll('.tab').forEach((tabBtn) => {
     });
   });
 });
+
+function renderMascot() {
+  const rank = computeTidyRank(state);
+  el.mascotRank.textContent = `Lv.${rank.level} · ${rank.title}`;
+  el.mascotPts.textContent = `${rank.points} pts`;
+  el.tidyPercentBadge.textContent = `${rank.tidyPercent}% tidy`;
+
+  const blocks = el.pixelMeter.querySelectorAll('.pixel-block');
+  blocks.forEach((b, idx) => {
+    b.classList.toggle('filled', idx < rank.filledBlocks);
+    b.classList.toggle('cyan', idx === rank.filledBlocks - 1);
+  });
+}
 
 function renderFolders(filteredChats) {
   el.folderList.replaceChildren();
@@ -233,12 +294,10 @@ function renderFolders(filteredChats) {
       del.type = 'button';
       del.className = 'folder-del';
       del.textContent = '✕';
-      del.title = 'Delete folder (chats stay safe)';
-      del.ariaLabel = `Delete folder ${label}`;
+      del.ariaLabel = `Delete ${label}`;
       del.addEventListener('click', async () => {
         if (selectedFolderId === id) selectedFolderId = 'all';
         await persistState(deleteFolder(state, id));
-        showToast('Folder removed (chats kept in Uncategorized).');
       });
       chip.appendChild(del);
     }
@@ -246,19 +305,18 @@ function renderFolders(filteredChats) {
   };
 
   el.folderList.appendChild(makeChip('all', `All (${state.chats.length})`, null, false));
-  el.folderList.appendChild(makeChip('uncategorized', 'Uncategorized', '#64748b', false));
+  el.folderList.appendChild(makeChip('uncategorized', 'Inbox', '#9299a6', false));
 
   for (const f of state.folders) {
     const prefix = f.parentId ? '↳ ' : '';
     el.folderList.appendChild(makeChip(f.id, `${prefix}${f.name}`, f.color, true));
   }
 
-  // Sync bulk move dropdown & parent folder select
   el.bulkMoveSelect.replaceChildren();
-  const uncatOpt = document.createElement('option');
-  uncatOpt.value = '';
-  uncatOpt.textContent = 'Move to…';
-  el.bulkMoveSelect.appendChild(uncatOpt);
+  const moveOpt = document.createElement('option');
+  moveOpt.value = '';
+  moveOpt.textContent = 'Move…';
+  el.bulkMoveSelect.appendChild(moveOpt);
   for (const f of state.folders) {
     const opt = document.createElement('option');
     opt.value = f.id;
@@ -287,10 +345,7 @@ function renderChats(chats) {
   el.bulkControls.hidden = selectedChatIds.size === 0;
 
   if (chats.length === 0) {
-    const empty = document.createElement('div');
-    empty.className = 'card';
-    empty.textContent = 'No saved chats here yet. Open ChatGPT, Claude, or Gemini and click "Save Chat".';
-    el.chatList.appendChild(empty);
+    el.chatList.appendChild(createEmptyCard('No chats yet'));
     return;
   }
 
@@ -335,7 +390,7 @@ function renderChats(chats) {
     if (chat.note) {
       const noteEl = document.createElement('div');
       noteEl.className = 'card-body';
-      noteEl.textContent = `Note: ${chat.note}`;
+      noteEl.textContent = chat.note;
       card.appendChild(noteEl);
     }
 
@@ -343,14 +398,10 @@ function renderChats(chats) {
     actions.className = 'card-actions';
 
     const folderSelect = document.createElement('select');
-    folderSelect.ariaLabel = 'Assign folder';
-    folderSelect.style.width = 'auto';
-    folderSelect.style.padding = '3px 6px';
-    folderSelect.style.fontSize = '11px';
-
+    folderSelect.ariaLabel = 'Folder';
     const noneOpt = document.createElement('option');
     noneOpt.value = '';
-    noneOpt.textContent = 'Uncategorized';
+    noneOpt.textContent = 'Inbox';
     folderSelect.appendChild(noneOpt);
     for (const f of state.folders) {
       const o = document.createElement('option');
@@ -360,13 +411,23 @@ function renderChats(chats) {
       folderSelect.appendChild(o);
     }
     folderSelect.addEventListener('change', async () => {
-      await persistState(upsertChat(state, { ...chat, folderId: folderSelect.value || null }));
-      showToast('Moved chat to folder.');
+      await persistState(upsertChat(state, { ...chat, folderId: folderSelect.value || null }), true);
+    });
+
+    const noteBtn = document.createElement('button');
+    noteBtn.type = 'button';
+    noteBtn.className = 'btn btn-secondary btn-xs';
+    noteBtn.textContent = chat.note ? 'Note' : '+ Note';
+    noteBtn.addEventListener('click', () => {
+      editingChatId = chat.id;
+      document.getElementById('chatNoteTargetTitle').textContent = chat.title;
+      document.getElementById('chatNoteInput').value = chat.note || '';
+      document.getElementById('chatNoteDialog').showModal();
     });
 
     const mdBtn = document.createElement('button');
     mdBtn.type = 'button';
-    mdBtn.className = 'btn btn-secondary btn-sm';
+    mdBtn.className = 'btn btn-secondary btn-xs';
     mdBtn.textContent = 'MD';
     mdBtn.addEventListener('click', () => {
       triggerDownload(`${chat.title.slice(0, 32) || 'chat'}.md`, exportToMarkdown([chat]), 'text/markdown');
@@ -374,7 +435,7 @@ function renderChats(chats) {
 
     const jsonBtn = document.createElement('button');
     jsonBtn.type = 'button';
-    jsonBtn.className = 'btn btn-secondary btn-sm';
+    jsonBtn.className = 'btn btn-secondary btn-xs';
     jsonBtn.textContent = 'JSON';
     jsonBtn.addEventListener('click', () => {
       if (!requirePro('JSON Export')) return;
@@ -383,27 +444,15 @@ function renderChats(chats) {
 
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
-    delBtn.className = 'btn btn-ghost btn-sm';
-    delBtn.textContent = 'Delete';
+    delBtn.className = 'btn btn-ghost btn-xs';
+    delBtn.textContent = 'Del';
     delBtn.addEventListener('click', async () => {
       selectedChatIds.delete(chat.id);
       await persistState(bulkUpdateChats(state, [chat.id], { action: 'delete' }));
     });
 
     actions.appendChild(folderSelect);
-
-    const noteBtn = document.createElement('button');
-    noteBtn.type = 'button';
-    noteBtn.className = 'btn btn-secondary btn-sm';
-    noteBtn.textContent = chat.note ? 'Edit Note' : '+ Note';
-    noteBtn.addEventListener('click', () => {
-      editingChatId = chat.id;
-      document.getElementById('chatNoteTargetTitle').textContent = chat.title;
-      document.getElementById('chatNoteInput').value = chat.note || '';
-      document.getElementById('chatNoteDialog').showModal();
-    });
     actions.appendChild(noteBtn);
-
     actions.appendChild(mdBtn);
     actions.appendChild(jsonBtn);
     actions.appendChild(delBtn);
@@ -416,10 +465,7 @@ function renderChats(chats) {
 function renderPrompts(prompts) {
   el.promptList.replaceChildren();
   if (prompts.length === 0) {
-    const empty = document.createElement('div');
-    empty.className = 'card';
-    empty.textContent = 'No matching prompts found.';
-    el.promptList.appendChild(empty);
+    el.promptList.appendChild(createEmptyCard('No prompts yet'));
     return;
   }
 
@@ -431,6 +477,7 @@ function renderPrompts(prompts) {
     head.className = 'card-head';
 
     const title = document.createElement('strong');
+    title.className = 'card-title';
     title.textContent = p.title;
 
     const cat = document.createElement('span');
@@ -451,23 +498,23 @@ function renderPrompts(prompts) {
 
     const useBtn = document.createElement('button');
     useBtn.type = 'button';
-    useBtn.className = 'btn btn-primary btn-sm';
+    useBtn.className = 'btn btn-primary btn-xs';
     useBtn.textContent = 'Insert';
     useBtn.addEventListener('click', () => handleInsertPrompt(p));
 
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
-    copyBtn.className = 'btn btn-secondary btn-sm';
+    copyBtn.className = 'btn btn-secondary btn-xs';
     copyBtn.textContent = 'Copy';
     copyBtn.addEventListener('click', async () => {
       await navigator.clipboard.writeText(p.body);
-      showToast('Copied prompt to clipboard.');
+      showToast('Copied.');
     });
 
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
-    delBtn.className = 'btn btn-ghost btn-sm';
-    delBtn.textContent = 'Delete';
+    delBtn.className = 'btn btn-ghost btn-xs';
+    delBtn.textContent = 'Del';
     delBtn.addEventListener('click', async () => {
       await persistState({ ...state, prompts: state.prompts.filter((x) => x.id !== p.id) });
     });
@@ -500,7 +547,7 @@ function handleInsertPrompt(prompt) {
     input.type = 'text';
     input.dataset.varName = name;
     input.required = true;
-    input.placeholder = `Enter ${name}…`;
+    input.placeholder = name;
     label.appendChild(span);
     label.appendChild(input);
     container.appendChild(label);
@@ -511,16 +558,22 @@ function handleInsertPrompt(prompt) {
 function renderPinsAndHighlights(pins, highlights) {
   el.pinList.replaceChildren();
   if (pins.length === 0) {
-    const empty = document.createElement('div');
-    empty.className = 'card';
-    empty.textContent = 'No pinned replies yet. Click "Pin" under any AI message.';
-    el.pinList.appendChild(empty);
+    el.pinList.appendChild(createEmptyCard('No pins yet'));
   } else {
     for (const pin of pins) {
       const card = document.createElement('div');
       card.className = 'card';
+      const head = document.createElement('div');
+      head.className = 'card-head';
       const title = document.createElement('strong');
-      title.textContent = `${pin.chatTitle} (${pin.platform})`;
+      title.className = 'card-title';
+      title.textContent = pin.chatTitle;
+      const plat = document.createElement('span');
+      plat.className = 'platform-pill';
+      plat.textContent = pin.platform;
+      head.appendChild(title);
+      head.appendChild(plat);
+
       const body = document.createElement('div');
       body.className = 'card-body';
       body.textContent = pin.text;
@@ -530,8 +583,8 @@ function renderPinsAndHighlights(pins, highlights) {
 
       const jumpBtn = document.createElement('button');
       jumpBtn.type = 'button';
-      jumpBtn.className = 'btn btn-secondary btn-sm';
-      jumpBtn.textContent = 'Jump to Reply';
+      jumpBtn.className = 'btn btn-secondary btn-xs';
+      jumpBtn.textContent = 'Jump';
       jumpBtn.addEventListener('click', async () => {
         const tab = await getActiveTab();
         if (tab?.id && tab.url === pin.chatUrl) {
@@ -543,15 +596,15 @@ function renderPinsAndHighlights(pins, highlights) {
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
-      delBtn.className = 'btn btn-ghost btn-sm';
-      delBtn.textContent = 'Remove';
+      delBtn.className = 'btn btn-ghost btn-xs';
+      delBtn.textContent = 'Del';
       delBtn.addEventListener('click', async () => {
         await persistState({ ...state, pins: state.pins.filter((p) => p.id !== pin.id) });
       });
 
       actions.appendChild(jumpBtn);
       actions.appendChild(delBtn);
-      card.appendChild(title);
+      card.appendChild(head);
       card.appendChild(body);
       card.appendChild(actions);
       el.pinList.appendChild(card);
@@ -560,10 +613,7 @@ function renderPinsAndHighlights(pins, highlights) {
 
   el.highlightList.replaceChildren();
   if (highlights.length === 0) {
-    const empty = document.createElement('div');
-    empty.className = 'card';
-    empty.textContent = 'Select text in any AI answer to highlight & save it here.';
-    el.highlightList.appendChild(empty);
+    el.highlightList.appendChild(createEmptyCard('No highlights yet'));
   } else {
     for (const hl of highlights) {
       const card = document.createElement('div');
@@ -571,7 +621,8 @@ function renderPinsAndHighlights(pins, highlights) {
       const head = document.createElement('div');
       head.className = 'card-head';
       const title = document.createElement('strong');
-      title.textContent = hl.chatTitle || 'Saved Highlight';
+      title.className = 'card-title';
+      title.textContent = hl.chatTitle || 'Highlight';
       const tag = document.createElement('span');
       tag.className = 'platform-pill';
       tag.textContent = hl.color || 'yellow';
@@ -582,17 +633,20 @@ function renderPinsAndHighlights(pins, highlights) {
       body.className = 'card-body';
       body.textContent = hl.text;
 
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
-      delBtn.className = 'btn btn-ghost btn-sm';
-      delBtn.textContent = 'Remove';
+      delBtn.className = 'btn btn-ghost btn-xs';
+      delBtn.textContent = 'Del';
       delBtn.addEventListener('click', async () => {
         await persistState({ ...state, highlights: state.highlights.filter((h) => h.id !== hl.id) });
       });
+      actions.appendChild(delBtn);
 
       card.appendChild(head);
       card.appendChild(body);
-      card.appendChild(delBtn);
+      card.appendChild(actions);
       el.highlightList.appendChild(card);
     }
   }
@@ -601,9 +655,11 @@ function renderPinsAndHighlights(pins, highlights) {
 function render() {
   const isPro = Boolean(state.pro?.active);
   el.planStatus.textContent = isPro
-    ? 'Pro Plan Active (Unlimited)'
-    : `Free Plan · ${state.folders.length}/${FREE_LIMITS.folders} folders · ${state.prompts.length}/${FREE_LIMITS.prompts} prompts`;
-  el.openUpgradeBtn.textContent = isPro ? 'Pro Active' : 'Upgrade Pro';
+    ? 'Pro Plan Active'
+    : `Free · ${state.folders.length}/${FREE_LIMITS.folders} folders · ${state.prompts.length}/${FREE_LIMITS.prompts} prompts`;
+  el.openUpgradeBtn.textContent = isPro ? 'Pro Active' : 'Upgrade';
+
+  renderMascot();
 
   const hits = searchVault(state, searchQuery);
   const visibleChats = filterChats(state.chats, {
@@ -618,13 +674,14 @@ function render() {
   renderPrompts(hits.prompts);
   renderPinsAndHighlights(hits.pins, hits.highlights);
   el.globalNoteInput.value = state.notes?.global || '';
+
   const workerInput = document.getElementById('whopWorkerUrlInput');
   if (workerInput && !workerInput.value) {
     workerInput.value = state.pro?.verifyEndpoint || DEFAULT_WHOP_VERIFY_URL;
   }
 }
 
-// Wire top actions
+// Actions
 el.globalSearch.addEventListener('input', (e) => {
   searchQuery = e.target.value;
   render();
@@ -632,34 +689,34 @@ el.globalSearch.addEventListener('input', (e) => {
 
 el.saveCurrentChatBtn.addEventListener('click', async () => {
   if (!state.pro?.active && state.chats.length >= FREE_LIMITS.chats) {
-    requirePro(`Saving more than ${FREE_LIMITS.chats} chats`);
+    requirePro(`Saving >${FREE_LIMITS.chats} chats`);
     return;
   }
   const chat = await extractFromActiveTab();
   if (!chat) {
-    showToast('Refresh the AI chat tab so TIDY can read it.');
+    showToast('Refresh the AI chat tab.');
     return;
   }
   const targetFolder = selectedFolderId !== 'all' && selectedFolderId !== 'uncategorized' ? selectedFolderId : null;
-  await persistState(upsertChat(state, { ...chat, folderId: targetFolder }));
-  showToast(`Saved "${chat.title}" (${chat.messages.length} messages)`);
+  await persistState(upsertChat(state, { ...chat, folderId: targetFolder }), true);
+  showToast(`Saved (${chat.messages.length} msgs)`);
 });
 
 el.exportMdBtn.addEventListener('click', async () => {
   const chat = await extractFromActiveTab();
   if (!chat) {
-    showToast('Open an AI conversation tab first.');
+    showToast('Open an AI chat tab.');
     return;
   }
   triggerDownload(`${chat.title.slice(0, 32) || 'chat'}.md`, exportToMarkdown([chat]), 'text/markdown');
-  showToast('Exported Markdown!');
+  showToast('Exported MD.');
 });
 
 el.exportPdfBtn.addEventListener('click', async () => {
-  if (!requirePro('Clean Print / PDF Export')) return;
+  if (!requirePro('PDF Export')) return;
   const chat = await extractFromActiveTab();
   if (!chat) {
-    showToast('Open an AI conversation tab first.');
+    showToast('Open an AI chat tab.');
     return;
   }
   openPrintableWindow(exportToPrintableHtml([chat]));
@@ -677,18 +734,21 @@ el.openUpgradeBtn.addEventListener('click', () => {
   document.getElementById('upgradeDialog').showModal();
 });
 
+el.openVaultBtn.addEventListener('click', () => {
+  document.getElementById('vaultDialog').showModal();
+});
+
 document.getElementById('folderForm').addEventListener('submit', async () => {
   const name = document.getElementById('folderNameInput').value;
   const parentId = document.getElementById('folderParentSelect').value || null;
   const color = document.getElementById('folderColorInput').value;
   const res = addFolder(state, { name, parentId, color });
   if (!res.ok) {
-    requirePro(res.reason === 'PRO_ONLY_SUBFOLDERS' ? 'Nested subfolders' : 'More than 3 folders');
+    requirePro(res.reason === 'PRO_ONLY_SUBFOLDERS' ? 'Subfolders' : 'Extra folders');
     return;
   }
   document.getElementById('folderNameInput').value = '';
-  await persistState(res.state);
-  showToast(`Created folder "${res.folder.name}"`);
+  await persistState(res.state, true);
 });
 
 document.getElementById('promptForm').addEventListener('submit', async () => {
@@ -697,13 +757,12 @@ document.getElementById('promptForm').addEventListener('submit', async () => {
   const body = document.getElementById('promptBodyInput').value;
   const res = addPrompt(state, { title, category, body });
   if (!res.ok) {
-    requirePro(`Saving more than ${FREE_LIMITS.prompts} prompts`);
+    requirePro('Extra prompts');
     return;
   }
   document.getElementById('promptTitleInput').value = '';
   document.getElementById('promptBodyInput').value = '';
-  await persistState(res.state);
-  showToast(`Saved prompt "${res.prompt.title}"`);
+  await persistState(res.state, true);
 });
 
 document.getElementById('varsForm').addEventListener('submit', async () => {
@@ -723,10 +782,7 @@ document.getElementById('upgradeForm').addEventListener('submit', async (e) => {
   const workerUrl = document.getElementById('whopWorkerUrlInput').value.trim() || DEFAULT_WHOP_VERIFY_URL;
   const res = await validateWhopKeyWithEndpoint(state, key, workerUrl);
   if (!res.ok) {
-    const msg = res.reason === 'NO_WHOP_ENDPOINT'
-      ? 'Set your Whop Verification Worker URL (or use test key TIDY-PRO-2026-DEMO).'
-      : `License check failed: ${res.reason}`;
-    showToast(msg);
+    showToast(res.reason === 'NO_WHOP_ENDPOINT' ? 'Add Worker URL or TIDY-PRO-2026-DEMO' : `Failed: ${res.reason}`);
     return;
   }
   const nextState = {
@@ -734,8 +790,8 @@ document.getElementById('upgradeForm').addEventListener('submit', async (e) => {
     pro: { ...res.state.pro, verifyEndpoint: workerUrl }
   };
   document.getElementById('upgradeDialog').close();
-  await persistState(nextState);
-  showToast('TIDY Pro activated.');
+  await persistState(nextState, true);
+  showToast('TIDY Pro active.');
 });
 
 document.getElementById('chatNoteForm').addEventListener('submit', async () => {
@@ -743,8 +799,7 @@ document.getElementById('chatNoteForm').addEventListener('submit', async () => {
   const noteText = document.getElementById('chatNoteInput').value;
   const targetId = editingChatId;
   editingChatId = null;
-  await persistState(updateChatNote(state, targetId, noteText));
-  showToast('Saved chat note.');
+  await persistState(updateChatNote(state, targetId, noteText), true);
 });
 
 document.querySelectorAll('#platformFilterRow .filter-pill').forEach((pill) => {
@@ -757,9 +812,38 @@ document.querySelectorAll('#platformFilterRow .filter-pill').forEach((pill) => {
   });
 });
 
+document.getElementById('runOptimizerBtn').addEventListener('click', async () => {
+  const draft = el.optimizerInput.value.trim();
+  if (!draft) {
+    showToast('Paste a draft first.');
+    return;
+  }
+  await sendPromptToActiveTab(buildOptimizerPrompt(draft));
+});
+
+el.bulkMoveSelect.addEventListener('change', async () => {
+  const folderId = el.bulkMoveSelect.value;
+  if (!folderId || selectedChatIds.size === 0) return;
+  await persistState(bulkUpdateChats(state, Array.from(selectedChatIds), { action: 'move', folderId }), true);
+  selectedChatIds.clear();
+});
+
+el.bulkExportBtn.addEventListener('click', () => {
+  if (!requirePro('Bulk Export')) return;
+  const chosen = state.chats.filter((c) => selectedChatIds.has(c.id));
+  if (chosen.length === 0) return;
+  triggerDownload('tidy-bulk-export.md', exportToMarkdown(chosen), 'text/markdown');
+});
+
+el.bulkDeleteBtn.addEventListener('click', async () => {
+  const ids = Array.from(selectedChatIds);
+  selectedChatIds.clear();
+  await persistState(bulkUpdateChats(state, ids, { action: 'delete' }));
+});
+
 document.getElementById('backupVaultBtn').addEventListener('click', () => {
   triggerDownload(`tidy-backup-${new Date().toISOString().slice(0, 10)}.json`, exportVaultBackup(state), 'application/json');
-  showToast('Vault backup downloaded!');
+  showToast('Backup saved.');
 });
 
 document.getElementById('restoreVaultBtn').addEventListener('click', () => {
@@ -773,43 +857,12 @@ document.getElementById('restoreVaultInput').addEventListener('change', async (e
   const res = importVaultBackup(text);
   e.target.value = '';
   if (!res.ok) {
-    showToast('Invalid backup file.');
+    showToast('Invalid JSON.');
     return;
   }
-  await persistState(res.state);
-  showToast('Vault restored from backup!');
-});
-
-document.getElementById('runOptimizerBtn').addEventListener('click', async () => {
-  const draft = el.optimizerInput.value.trim();
-  if (!draft) {
-    showToast('Paste a rough prompt first.');
-    return;
-  }
-  await sendPromptToActiveTab(buildOptimizerPrompt(draft));
-});
-
-el.bulkMoveSelect.addEventListener('change', async () => {
-  const folderId = el.bulkMoveSelect.value;
-  if (!folderId || selectedChatIds.size === 0) return;
-  await persistState(bulkUpdateChats(state, Array.from(selectedChatIds), { action: 'move', folderId }));
-  selectedChatIds.clear();
-  showToast('Moved selected chats.');
-});
-
-el.bulkExportBtn.addEventListener('click', () => {
-  if (!requirePro('Bulk Export')) return;
-  const chosen = state.chats.filter((c) => selectedChatIds.has(c.id));
-  if (chosen.length === 0) return;
-  triggerDownload('tidy-bulk-export.md', exportToMarkdown(chosen), 'text/markdown');
-  showToast(`Exported ${chosen.length} chats.`);
-});
-
-el.bulkDeleteBtn.addEventListener('click', async () => {
-  const ids = Array.from(selectedChatIds);
-  selectedChatIds.clear();
-  await persistState(bulkUpdateChats(state, ids, { action: 'delete' }));
-  showToast('Deleted selected chats.');
+  document.getElementById('vaultDialog').close();
+  await persistState(res.state, true);
+  showToast('Restored.');
 });
 
 let noteDebounce = null;
@@ -838,6 +891,7 @@ chrome.tabs.onUpdated.addListener((_tabId, info) => {
 });
 
 (async () => {
+  await initTheme();
   await loadState();
   render();
   await updateActiveTabBanner();

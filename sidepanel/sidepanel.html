@@ -4,49 +4,89 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>TIDY — AI Chat Organizer</title>
+  <title>TIDY</title>
   <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <img src="../icons/icon-48.png" alt="TIDY" class="brand-logo" width="30" height="30">
-      <div>
+      <span class="brand-frame">
+        <img src="../icons/icon-48.png" alt="TIDY" class="brand-logo" width="24" height="24">
+      </span>
+      <div class="brand-text">
         <h1>TIDY</h1>
-        <p class="subtitle" id="planStatus">Free Plan</p>
+        <p class="subtitle" id="planStatus">Free · 2/3 folders · 3/10 prompts</p>
       </div>
     </div>
-    <button type="button" class="btn btn-pro" id="openUpgradeBtn">Upgrade Pro</button>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Switch theme" aria-label="Switch theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="openVaultBtn" title="Backup &amp; Restore" aria-label="Backup and restore">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+      </button>
+      <button type="button" class="btn btn-pro" id="openUpgradeBtn">Pro</button>
+    </div>
   </header>
 
-  <section class="search-bar">
-    <input type="search" id="globalSearch" placeholder="Search" aria-label="Search TIDY">
+  <!-- GAMIFIED MASCOT STATUS BAR -->
+  <section class="mascot-card" aria-label="TIDY Progress">
+    <div class="mascot-avatar" id="mascotAvatar">
+      <img src="../icons/icon-128.png" alt="TIDY Mascot" width="34" height="34">
+    </div>
+    <div class="mascot-meta">
+      <div class="mascot-top">
+        <span class="mascot-rank" id="mascotRank">Lv.1 · Fresh Desk</span>
+        <span class="mascot-pts" id="mascotPts">30 pts</span>
+      </div>
+      <div class="pixel-meter" id="pixelMeter" aria-hidden="true">
+        <span class="pixel-block"></span>
+        <span class="pixel-block"></span>
+        <span class="pixel-block"></span>
+        <span class="pixel-block"></span>
+        <span class="pixel-block"></span>
+        <span class="pixel-block"></span>
+        <span class="pixel-block"></span>
+        <span class="pixel-block"></span>
+      </div>
+    </div>
+    <span class="tidy-badge" id="tidyPercentBadge">100%</span>
   </section>
 
+  <!-- COMPACT SEARCH -->
+  <section class="search-bar">
+    <div class="search-wrap">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="globalSearch" placeholder="Search" aria-label="Search TIDY">
+    </div>
+  </section>
+
+  <!-- ACTIVE TAB QUICK DOCK -->
   <section class="active-banner" id="activeTabBar">
     <div class="active-info">
-      <span class="platform-pill" id="activePlatform">Checking tab…</span>
+      <span class="platform-pill" id="activePlatform">TAB</span>
       <span class="active-title" id="activeTitle">Open ChatGPT, Claude, or Gemini</span>
     </div>
     <div class="active-actions">
-      <button type="button" class="btn btn-primary btn-sm" id="saveCurrentChatBtn">Save Chat</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="exportMdBtn" title="Export active chat as Markdown">MD</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="exportPdfBtn" title="Clean Print / Save as PDF (Pro)">PDF</button>
+      <button type="button" class="btn btn-primary btn-sm" id="saveCurrentChatBtn">Save</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="exportMdBtn" title="Export Markdown">MD</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="exportPdfBtn" title="Print PDF (Pro)">PDF</button>
     </div>
   </section>
 
+  <!-- SEGMENTED NAVIGATION -->
   <nav class="tabs" role="tablist" aria-label="TIDY sections">
     <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="chats">Chats</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="prompts">Prompts</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="pins">Pins &amp; Notes</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="pins">Pins</button>
   </nav>
 
   <main class="content">
-    <!-- CHATS & FOLDERS TAB -->
+    <!-- CHATS TAB -->
     <section class="panel active" id="panel-chats">
       <div class="section-row">
         <h2>Folders</h2>
-        <button type="button" class="btn btn-ghost btn-sm" id="newFolderBtn">+ Folder</button>
+        <button type="button" class="btn btn-secondary btn-xs" id="newFolderBtn">+ Folder</button>
       </div>
       <div class="folder-chips" id="folderList"></div>
 
@@ -58,11 +98,11 @@
       </div>
 
       <div class="section-row">
-        <h2>Saved Chats <span class="muted" id="chatCount"></span></h2>
+        <h2>Saved <span class="muted" id="chatCount"></span></h2>
         <div class="bulk-controls" id="bulkControls" hidden>
-          <select id="bulkMoveSelect" aria-label="Move selected chats to folder"></select>
-          <button type="button" class="btn btn-secondary btn-sm" id="bulkExportBtn">Export</button>
-          <button type="button" class="btn btn-danger btn-sm" id="bulkDeleteBtn">Delete</button>
+          <select id="bulkMoveSelect" aria-label="Move selected chats"></select>
+          <button type="button" class="btn btn-secondary btn-xs" id="bulkExportBtn">MD</button>
+          <button type="button" class="btn btn-danger btn-xs" id="bulkDeleteBtn">Del</button>
         </div>
       </div>
       <div class="list" id="chatList"></div>
@@ -71,47 +111,36 @@
     <!-- PROMPTS TAB -->
     <section class="panel" id="panel-prompts" hidden>
       <div class="section-row">
-        <h2>Prompt Templates</h2>
-        <button type="button" class="btn btn-primary btn-sm" id="newPromptBtn">+ Prompt</button>
+        <div class="row-inline">
+          <h2>Prompts</h2>
+          <kbd class="keycap" title="Type / in any AI chat">/</kbd>
+        </div>
+        <button type="button" class="btn btn-primary btn-xs" id="newPromptBtn">+ Prompt</button>
       </div>
-      <p class="hint">Tip: Type <code>/</code> inside ChatGPT, Claude, or Gemini to insert any saved prompt.</p>
       <div class="list" id="promptList"></div>
 
-      <div class="card optimizer-card">
-        <h3>Zero-API Prompt Optimizer</h3>
-        <p class="hint">Wraps your draft in a structured prompt and sends it through your open AI tab (no API key needed).</p>
-        <textarea id="optimizerInput" rows="3" placeholder="Paste a rough prompt draft here…"></textarea>
-        <button type="button" class="btn btn-primary btn-sm" id="runOptimizerBtn">Optimize in Active AI Tab</button>
-      </div>
+      <details class="mini-optimizer">
+        <summary>Optimize prompt</summary>
+        <div class="optimizer-body">
+          <textarea id="optimizerInput" rows="2" placeholder="Paste draft…"></textarea>
+          <button type="button" class="btn btn-primary btn-xs" id="runOptimizerBtn">Run in tab</button>
+        </div>
+      </details>
     </section>
 
     <!-- PINS & NOTES TAB -->
     <section class="panel" id="panel-pins" hidden>
-      <div class="section-row">
-        <h2>Pinned Replies</h2>
-      </div>
+      <div class="section-row"><h2>Pinned</h2></div>
       <div class="list" id="pinList"></div>
 
-      <div class="section-row">
-        <h2>Highlights</h2>
-      </div>
+      <div class="section-row"><h2>Highlights</h2></div>
       <div class="list" id="highlightList"></div>
 
       <div class="section-row">
-        <h2>Global Scratchpad</h2>
+        <h2>Notes</h2>
         <span class="muted" id="noteSavedStatus"></span>
       </div>
-      <textarea id="globalNoteInput" rows="5" placeholder="Save reusable instructions, context, or meeting notes here…"></textarea>
-
-      <div class="card backup-card">
-        <h3>Backup &amp; Restore Vault</h3>
-        <p class="hint">Export all folders, chats, prompts, pins, and notes to a JSON file on your computer.</p>
-        <div class="card-actions">
-          <button type="button" class="btn btn-secondary btn-sm" id="backupVaultBtn">Download Backup (.json)</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="restoreVaultBtn">Restore Backup</button>
-          <input type="file" id="restoreVaultInput" accept=".json,application/json" hidden>
-        </div>
-      </div>
+      <textarea id="globalNoteInput" rows="4" placeholder="Quick notes…"></textarea>
     </section>
   </main>
 
@@ -125,22 +154,20 @@
         <button type="button" class="icon-close" data-close-dialog="folderDialog" aria-label="Close">✕</button>
       </div>
       <label class="field">
-        <span>Folder Name</span>
-        <input type="text" id="folderNameInput" required maxlength="40" placeholder="e.g., Client Projects">
+        <span>Name</span>
+        <input type="text" id="folderNameInput" required maxlength="40" placeholder="Client Work">
       </label>
       <label class="field">
-        <span>Parent Folder (Pro for nested)</span>
-        <select id="folderParentSelect">
-          <option value="">Top level</option>
-        </select>
+        <span>Parent (Pro)</span>
+        <select id="folderParentSelect"><option value="">Top level</option></select>
       </label>
       <label class="field">
         <span>Color</span>
-        <input type="color" id="folderColorInput" value="#4f46e5">
+        <input type="color" id="folderColorInput" value="#001AFB">
       </label>
       <div class="dialog-actions">
         <button type="button" class="btn btn-ghost" data-close-dialog="folderDialog">Cancel</button>
-        <button type="submit" class="btn btn-primary">Create Folder</button>
+        <button type="submit" class="btn btn-primary">Create</button>
       </div>
     </form>
   </dialog>
@@ -149,24 +176,24 @@
   <dialog id="promptDialog" closedby="any" aria-labelledby="promptDialogTitle">
     <form method="dialog" id="promptForm">
       <div class="dialog-head">
-        <h3 id="promptDialogTitle">Save Prompt Template</h3>
+        <h3 id="promptDialogTitle">New Prompt</h3>
         <button type="button" class="icon-close" data-close-dialog="promptDialog" aria-label="Close">✕</button>
       </div>
       <label class="field">
         <span>Title</span>
-        <input type="text" id="promptTitleInput" required maxlength="60" placeholder="e.g., SaaS Landing Page Copy">
+        <input type="text" id="promptTitleInput" required maxlength="60" placeholder="Landing Copy">
       </label>
       <label class="field">
-        <span>Category</span>
+        <span>Tag</span>
         <input type="text" id="promptCatInput" maxlength="24" value="General">
       </label>
       <label class="field">
-        <span>Prompt Body (use <code>{{variable}}</code> for dynamic fields)</span>
-        <textarea id="promptBodyInput" rows="5" required placeholder="Write a {{tone}} headline for {{product}}…"></textarea>
+        <span>Template (<code>{{variable}}</code>)</span>
+        <textarea id="promptBodyInput" rows="4" required placeholder="Write {{tone}} copy for {{product}}…"></textarea>
       </label>
       <div class="dialog-actions">
         <button type="button" class="btn btn-ghost" data-close-dialog="promptDialog">Cancel</button>
-        <button type="submit" class="btn btn-primary">Save Prompt</button>
+        <button type="submit" class="btn btn-primary">Save</button>
       </div>
     </form>
   </dialog>
@@ -175,13 +202,13 @@
   <dialog id="varsDialog" closedby="any" aria-labelledby="varsDialogTitle">
     <form method="dialog" id="varsForm">
       <div class="dialog-head">
-        <h3 id="varsDialogTitle">Fill Prompt Variables</h3>
+        <h3 id="varsDialogTitle">Fill Variables</h3>
         <button type="button" class="icon-close" data-close-dialog="varsDialog" aria-label="Close">✕</button>
       </div>
       <div id="varsFields"></div>
       <div class="dialog-actions">
         <button type="button" class="btn btn-ghost" data-close-dialog="varsDialog">Cancel</button>
-        <button type="submit" class="btn btn-primary">Insert into Chat</button>
+        <button type="submit" class="btn btn-primary">Insert</button>
       </div>
     </form>
   </dialog>
@@ -190,44 +217,57 @@
   <dialog id="chatNoteDialog" closedby="any" aria-labelledby="chatNoteDialogTitle">
     <form method="dialog" id="chatNoteForm">
       <div class="dialog-head">
-        <h3 id="chatNoteDialogTitle">Edit Chat Note</h3>
+        <h3 id="chatNoteDialogTitle">Chat Note</h3>
         <button type="button" class="icon-close" data-close-dialog="chatNoteDialog" aria-label="Close">✕</button>
       </div>
       <p class="hint" id="chatNoteTargetTitle"></p>
       <label class="field">
-        <span>Private Note</span>
-        <textarea id="chatNoteInput" rows="4" placeholder="Add context, takeaways, or follow-up reminders…"></textarea>
+        <span>Note</span>
+        <textarea id="chatNoteInput" rows="3" placeholder="Key takeaway…"></textarea>
       </label>
       <div class="dialog-actions">
         <button type="button" class="btn btn-ghost" data-close-dialog="chatNoteDialog">Cancel</button>
-        <button type="submit" class="btn btn-primary">Save Note</button>
+        <button type="submit" class="btn btn-primary">Save</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- BACKUP & RESTORE DIALOG -->
+  <dialog id="vaultDialog" closedby="any" aria-labelledby="vaultDialogTitle">
+    <div class="dialog-head">
+      <h3 id="vaultDialogTitle">Vault Backup</h3>
+      <button type="button" class="icon-close" data-close-dialog="vaultDialog" aria-label="Close">✕</button>
+    </div>
+    <p class="hint">Export or restore all local folders, chats, prompts, and pins as JSON.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" id="backupVaultBtn">Export JSON</button>
+      <button type="button" class="btn btn-primary" id="restoreVaultBtn">Restore JSON</button>
+      <input type="file" id="restoreVaultInput" accept=".json,application/json" hidden>
+    </div>
   </dialog>
 
   <!-- UPGRADE PRO DIALOG (WHOP) -->
   <dialog id="upgradeDialog" closedby="any" aria-labelledby="upgradeDialogTitle">
     <form method="dialog" id="upgradeForm">
       <div class="dialog-head">
-        <h3 id="upgradeDialogTitle">TIDY Pro (via Whop)</h3>
+        <h3 id="upgradeDialogTitle">TIDY Pro</h3>
         <button type="button" class="icon-close" data-close-dialog="upgradeDialog" aria-label="Close">✕</button>
       </div>
-      <p class="hint">Unlock unlimited folders &amp; subfolders, unlimited prompts, unlimited saved chats, Clean Print PDF &amp; JSON exports, and bulk folder exports.</p>
       <div class="pro-price-box">
-        <strong>$7.99 / month</strong> or <strong>$29 / year</strong>
-        <a class="btn btn-pro" id="whopCheckoutLink" href="https://whop.com/threadvault-iamsubash2064-workers-dev/threadvault-pro/" target="_blank" rel="noopener noreferrer">Buy on Whop</a>
+        <span><strong>$7.99</strong>/mo · <strong>$29</strong>/yr</span>
+        <a class="btn btn-primary btn-xs" id="whopCheckoutLink" href="https://whop.com/threadvault-iamsubash2064-workers-dev/threadvault-pro/" target="_blank" rel="noopener noreferrer">Get Key</a>
       </div>
       <label class="field">
-        <span>Whop License Key (local test key: <code>TIDY-PRO-2026-DEMO</code>)</span>
-        <input type="text" id="licenseKeyInput" placeholder="Paste Whop key or TIDY-PRO-2026-DEMO">
+        <span>License Key</span>
+        <input type="text" id="licenseKeyInput" placeholder="TIDY-PRO-2026-DEMO">
       </label>
       <label class="field">
-        <span>Whop Verification Worker URL (optional for live Whop keys)</span>
-        <input type="text" id="whopWorkerUrlInput" placeholder="https://your-worker.workers.dev">
+        <span>Worker URL</span>
+        <input type="text" id="whopWorkerUrlInput" placeholder="https://threadvault.iamsubash2064.workers.dev/api/verify">
       </label>
       <div class="dialog-actions">
         <button type="button" class="btn btn-ghost" data-close-dialog="upgradeDialog">Close</button>
-        <button type="submit" class="btn btn-primary">Activate Pro</button>
+        <button type="submit" class="btn btn-primary">Activate</button>
       </div>
     </form>
   </dialog>

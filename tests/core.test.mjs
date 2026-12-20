@@ -20,7 +20,8 @@ import {
   filterChats,
   exportVaultBackup,
   importVaultBackup,
-  validateWhopKeyWithEndpoint
+  validateWhopKeyWithEndpoint,
+  computeTidyRank
 } from '../lib/core.mjs';
 
 test('detectPlatform identifies ChatGPT, Claude, Gemini, and unknown URLs', () => {
@@ -185,4 +186,22 @@ test('validateWhopKeyWithEndpoint supports demo key and remote Whop worker respo
   const live = await validateWhopKeyWithEndpoint(state, 'whop_key_12345', 'https://verify.example.workers.dev', mockFetch);
   assert.equal(live.ok, true);
   assert.equal(live.state.pro.provider, 'whop');
+});
+
+test('computeTidyRank calculates mascot level, pixel blocks, and organized ratio', () => {
+  let state = createInitialState();
+  const base = computeTidyRank(state);
+  assert.equal(base.level, 1);
+  assert.equal(base.title, 'Fresh Desk');
+  assert.equal(base.filledBlocks >= 1 && base.filledBlocks <= 8, true);
+
+  state = upsertChat(state, { url: 'https://chatgpt.com/c/1', title: 'Organized', folderId: 'root-work' });
+  state = upsertChat(state, { url: 'https://claude.ai/chat/2', title: 'Inbox', folderId: null });
+  state.pins.push({ id: 'p1', text: 'Pin 1' });
+
+  const next = computeTidyRank(state);
+  assert.equal(next.organizedChats, 1);
+  assert.equal(next.totalChats, 2);
+  assert.equal(next.tidyPercent, 50);
+  assert.equal(next.level >= 2, true);
 });
