@@ -22,8 +22,8 @@ import {
 } from '../lib/core.mjs';
 
 const STORAGE_KEY = 'threadvault_state';
-// Optional default Whop Cloudflare Worker URL (leave empty to use test key or user-entered Worker URL)
-const DEFAULT_WHOP_VERIFY_URL = '';
+// Default Whop Cloudflare Worker verification endpoint
+const DEFAULT_WHOP_VERIFY_URL = 'https://threadvault.iamsubash2064.workers.dev/api/verify';
 
 let state = createInitialState();
 let selectedFolderId = 'all';

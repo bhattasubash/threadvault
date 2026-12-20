@@ -43,8 +43,8 @@ English
 | Asset | Dimensions | Status | Filename |
 |---|---|---|---|
 | Store Icon | 128×128 PNG | ✅ Ready | `icons/icon-128.png` |
-| Screenshot 1 | 1280×800 | ⬜ Capture after loading unpacked | — |
-| Screenshot 2 | 1280×800 | ⬜ Capture after loading unpacked | — |
+| Screenshot 1 | 1280×800 | ✅ Ready | `assets/cws-screenshot-1.png` |
+| Screenshot 2 | 1280×800 | ✅ Ready | `assets/cws-screenshot-2.png` |
 
 ---
 
@@ -74,5 +74,5 @@ English
 ## Packaging Checklist (Before Upload to Chrome Web Store)
 
 Exclude development-only files when creating the release ZIP:
-- Exclude `tests/`, `scripts/`, `whop-worker/`, `site/`, `package.json`, `CHROMEWEBSTORE.md`, `README.md`, `.git/`
+- Exclude `tests/`, `scripts/`, `whop-worker/`, `site/`, `assets/`, `dist/`, `wrangler.jsonc`, `package.json`, `CHROMEWEBSTORE.md`, `README.md`, `.git/`
 - Include only: `manifest.json`, `icons/`, `lib/`, `background/`, `content/`, `sidepanel/`
