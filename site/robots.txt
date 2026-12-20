@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://threadvault.pages.dev/sitemap.xml
+Sitemap: https://threadvault.iamsubash2064.workers.dev/sitemap.xml
