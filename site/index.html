@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ThreadVault — AI Chat Folders, Prompts &amp; Exporter</title>
-  <meta name="description" content="Organize ChatGPT, Claude, and Gemini chats into folders, save prompts with variables, pin replies, and export Markdown or PDF locally in Chrome.">
+  <title>TIDY — AI Chat Folders, Prompts &amp; Exporter</title>
+  <meta name="description" content="Keep ChatGPT, Claude, and Gemini chats tidy with nested folders, reusable prompts with variables, pinned replies, and Markdown or PDF exports.">
   <link rel="canonical" href="https://threadvault.iamsubash2064.workers.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ThreadVault — AI Chat Folders, Prompts &amp; Exporter">
+  <meta property="og:title" content="TIDY — AI Chat Folders, Prompts &amp; Exporter">
   <meta property="og:description" content="Organize ChatGPT, Claude, and Gemini conversations into folders, reuse prompts with variables, pin answers, and export cleanly.">
   <meta property="og:url" content="https://threadvault.iamsubash2064.workers.dev/">
   <meta property="og:image" content="https://threadvault.iamsubash2064.workers.dev/og-card.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ThreadVault — AI Chat Folders, Prompts &amp; Exporter">
+  <meta name="twitter:title" content="TIDY — AI Chat Folders, Prompts &amp; Exporter">
   <meta name="twitter:description" content="Local-first Chrome extension for organizing ChatGPT, Claude, and Gemini threads.">
-  <link rel="icon" href="og-card.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/tidy-icon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -22,7 +25,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "ThreadVault",
+        "name": "TIDY",
         "applicationCategory": "BrowserApplication",
         "operatingSystem": "Chrome, Edge, Brave",
         "description": "Chrome extension for organizing ChatGPT, Claude, and Gemini chats into folders, saving reusable prompts with variables, pinning replies, and exporting Markdown or PDF locally.",
@@ -52,7 +55,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does ThreadVault send my AI conversations to external servers?",
+            "name": "Does TIDY send my AI conversations to external servers?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Your folders, saved chat links, prompt templates, pinned replies, highlights, and notes stay in local Chrome storage on your device."
@@ -63,7 +66,7 @@
             "name": "Which AI chat platforms are supported?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ThreadVault works across ChatGPT (chatgpt.com), Claude (claude.ai), and Google Gemini (gemini.google.com) in one unified side panel."
+              "text": "TIDY works across ChatGPT (chatgpt.com), Claude (claude.ai), and Google Gemini (gemini.google.com) in one unified side panel."
             }
           },
           {
@@ -71,7 +74,7 @@
             "name": "Do I need an OpenAI or Claude API key?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. ThreadVault runs inside your browser and uses no external AI APIs. Even the prompt optimizer sends your structured draft through your active chat tab."
+              "text": "No. TIDY runs inside your browser and uses no external AI APIs. Even the prompt optimizer sends your structured draft through your active chat tab."
             }
           },
           {
@@ -79,7 +82,7 @@
             "name": "How do Pro upgrades and license keys work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro plans ($7.99/month or $29/year) are processed securely via Whop. After checkout, paste your license key into the ThreadVault side panel to unlock unlimited folders, prompts, and PDF/JSON exports."
+              "text": "Pro plans ($7.99/month or $29/year) are processed securely via Whop. After checkout, paste your license key into the TIDY side panel to unlock unlimited folders, prompts, and PDF/JSON exports."
             }
           }
         ]
@@ -94,11 +97,10 @@
   <section class="hero">
     <header class="site-header">
       <div class="container header-inner">
-        <a class="site-logo" href="index.html">
-          <span class="logo-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+        <a class="site-logo" href="index.html" aria-label="TIDY home">
+          <span class="logo-pill">
+            <img class="logo-lockup-img" src="assets/tidy-lockup.png" alt="TIDY" width="128" height="22">
           </span>
-          <span>ThreadVault</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
@@ -117,18 +119,18 @@
 
         <div class="header-cta-group">
           <a class="nav-quiet-link" href="privacy.html">Privacy</a>
-          <a class="btn btn-white-outline" href="#pricing">Get ThreadVault</a>
+          <a class="btn btn-white-outline" href="#pricing">Get TIDY</a>
         </div>
       </div>
     </header>
 
     <div class="container hero-content">
       <h1 class="hero-title">
-        Organize Every AI Chat With
+        Keep Every AI Chat
         <span class="hero-inline-badge" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+          <img src="assets/tidy-icon.png" alt="" width="28" height="28">
         </span>
-        ThreadVault
+        TIDY
       </h1>
       <p class="hero-subtitle">
         Group ChatGPT, Claude, and Gemini threads into folders, insert reusable prompts with variables, pin key answers, and export clean Markdown or PDFs locally.
@@ -144,12 +146,12 @@
           <p>Chats, folders, and prompts stay inside your Chrome browser storage. Zero server tracking.</p>
         </div>
 
-        <div class="app-window" aria-label="ThreadVault side panel preview">
+        <div class="app-window" aria-label="TIDY side panel preview">
           <div class="window-bar">
             <div class="window-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <span>ThreadVault Side Panel — ChatGPT, Claude &amp; Gemini</span>
+            <span>TIDY Side Panel — ChatGPT, Claude &amp; Gemini</span>
             <span>Pro Active</span>
           </div>
           <div class="window-grid">
@@ -201,7 +203,6 @@
   <!-- ALTERNATING FEATURE ROWS -->
   <main>
     <section class="features-section container" id="features">
-      <!-- Row 1 -->
       <div class="feature-row">
         <div class="feature-visual pastel-lavender">
           <div class="visual-card">
@@ -222,7 +223,6 @@
         </div>
       </div>
 
-      <!-- Row 2 -->
       <div class="feature-row reverse">
         <div class="feature-copy">
           <h2>Reusable prompts with live {{variables}}</h2>
@@ -255,7 +255,6 @@
         </div>
       </div>
 
-      <!-- Row 3 -->
       <div class="feature-row">
         <div class="feature-visual pastel-sky">
           <div class="visual-card">
@@ -264,7 +263,7 @@
               <span>Local JSON</span>
             </div>
             <div class="visual-row"><span>Pinned Reply · Jump Back</span><span>ChatGPT</span></div>
-            <div class="visual-row"><span>Yellow Highlight · Quote</span><span>Claude</span></div>
+            <div class="visual-row"><span>Highlight · Quote</span><span>Claude</span></div>
             <div class="visual-row"><span>Clean PDF &amp; Markdown Export</span><span>Ready</span></div>
           </div>
         </div>
@@ -319,7 +318,7 @@
       </div>
     </section>
 
-    <!-- PRICING SECTION (Required for Whop Storefront Review) -->
+    <!-- PRICING SECTION -->
     <section class="pricing-section container" id="pricing">
       <div class="section-header-center">
         <h2>Simple, transparent pricing</h2>
@@ -338,7 +337,7 @@
           <a class="btn btn-outline-dark" href="#faq">Included in Chrome</a>
         </div>
         <div class="price-card featured">
-          <div class="price-tier">Pro (via Whop)</div>
+          <div class="price-tier">TIDY Pro (via Whop)</div>
           <div class="price-amount">$7.99 <span>/ month or $29 / year</span></div>
           <ul class="check-list">
             <li>Unlimited folders, nested subfolders &amp; chats</li>
@@ -351,14 +350,14 @@
       </div>
     </section>
 
-    <!-- HONEST PRODUCT PRINCIPLE QUOTE -->
+    <!-- PRODUCT PRINCIPLE QUOTE -->
     <section class="quote-section container" aria-label="Product philosophy">
       <div class="quote-box">
         <svg class="quote-mark" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2H5v2h1a4 4 0 0 0 4-4V9a2 2 0 0 0-2-2Zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2h-1v2h1a4 4 0 0 0 4-4V9a2 2 0 0 0-2-2Z"/></svg>
         <blockquote>
-          “Your AI chat history belongs on your own device. ThreadVault keeps every folder, prompt, pin, and note in local browser storage without sending conversations to third-party servers.”
+          “Your AI chat history belongs on your own device. TIDY keeps every folder, prompt, pin, and note in local browser storage without sending conversations to third-party servers.”
         </blockquote>
-        <div class="quote-author">ThreadVault · Local-first Chrome Extension</div>
+        <div class="quote-author">TIDY · Local-first Chrome Extension</div>
       </div>
     </section>
 
@@ -368,7 +367,7 @@
         <div class="integrations-copy">
           <h2>Works across your favorite AI workspaces</h2>
           <p>Switch between ChatGPT, Claude, and Google Gemini without losing your folder tree, prompt templates, or saved research notes.</p>
-          <a class="btn btn-lime" href="#pricing">Get ThreadVault</a>
+          <a class="btn btn-lime" href="#pricing">Get TIDY</a>
         </div>
         <div class="tile-grid" aria-label="Supported tools and formats">
           <div class="app-tile"><span>ChatGPT</span></div>
@@ -394,7 +393,7 @@
 
         <div class="accordion" aria-label="FAQ">
           <details open>
-            <summary>Does ThreadVault send my AI conversations to external servers?</summary>
+            <summary>Does TIDY send my AI conversations to external servers?</summary>
             <div class="faq-answer">
               <p>No. Your folders, saved chat links, prompt templates, pinned replies, highlights, and notes stay in local Chrome storage on your device.</p>
             </div>
@@ -402,19 +401,19 @@
           <details>
             <summary>Which AI chat platforms are supported?</summary>
             <div class="faq-answer">
-              <p>ThreadVault works across ChatGPT (chatgpt.com), Claude (claude.ai), and Google Gemini (gemini.google.com) in one unified side panel.</p>
+              <p>TIDY works across ChatGPT (chatgpt.com), Claude (claude.ai), and Google Gemini (gemini.google.com) in one unified side panel.</p>
             </div>
           </details>
           <details>
             <summary>Do I need an OpenAI or Claude API key?</summary>
             <div class="faq-answer">
-              <p>No. ThreadVault runs inside your browser and uses no external AI APIs. Even the prompt optimizer sends your structured draft through your active chat tab.</p>
+              <p>No. TIDY runs inside your browser and uses no external AI APIs. Even the prompt optimizer sends your structured draft through your active chat tab.</p>
             </div>
           </details>
           <details>
             <summary>How do Pro upgrades and license keys work?</summary>
             <div class="faq-answer">
-              <p>Pro plans ($7.99/month or $29/year) are processed securely via Whop. After checkout, paste your license key into the ThreadVault side panel to unlock unlimited folders, prompts, and PDF/JSON exports.</p>
+              <p>Pro plans ($7.99/month or $29/year) are processed securely via Whop. After checkout, paste your license key into the TIDY side panel to unlock unlimited folders, prompts, and PDF/JSON exports.</p>
             </div>
           </details>
         </div>
@@ -426,15 +425,16 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-cta">
-        <h2>Keep every AI conversation organized with ThreadVault</h2>
-        <a class="btn btn-lime" href="#pricing">Get ThreadVault</a>
+        <h2>Keep every AI conversation organized with TIDY</h2>
+        <a class="btn btn-lime" href="#pricing">Get TIDY</a>
       </div>
 
       <div class="footer-links-grid">
         <div class="footer-brand">
-          <a class="site-logo" href="index.html">
-            <span class="logo-mark" aria-hidden="true">TV</span>
-            <span>ThreadVault</span>
+          <a class="site-logo" href="index.html" aria-label="TIDY home">
+            <span class="logo-pill">
+              <img class="logo-lockup-img" src="assets/tidy-lockup.png" alt="TIDY" width="128" height="22">
+            </span>
           </a>
           <p>Local-first folders, prompt templates, pins, and clean exports for ChatGPT, Claude, and Gemini.</p>
         </div>
@@ -469,7 +469,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 ThreadVault. Built for Chrome, Edge, and Chromium browsers.</span>
+        <span>© 2026 TIDY. Built for Chrome, Edge, and Chromium browsers.</span>
         <span>Local-first storage · Zero AI API tracking</span>
       </div>
     </div>

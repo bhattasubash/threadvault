@@ -1,4 +1,4 @@
-# ThreadVault
+# TIDY
 
 > Chrome extension for organizing ChatGPT, Claude, and Gemini conversations into folders, saving reusable prompt templates, pinning replies, and exporting chats locally.
 
@@ -12,4 +12,4 @@
 - Pro Plan: $7.99/month or $29/year via Whop (unlimited folders & subfolders, unlimited prompts & chats, JSON & clean printable PDF exports, bulk actions)
 
 ## Privacy Model
-All folders, chats, prompts, pins, highlights, and notes are stored locally in the user's Chrome browser storage (`chrome.storage.local`). No chat data is sent to ThreadVault servers.
+All folders, chats, prompts, pins, highlights, and notes are stored locally in the user's Chrome browser storage (`chrome.storage.local`). No chat data is sent to TIDY servers.

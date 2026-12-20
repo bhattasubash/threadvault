@@ -1,18 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
+      <stop offset="0%" stop-color="#001afb"/>
+      <stop offset="100%" stop-color="#111dbb"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
   <circle cx="150" cy="120" r="240" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
   <circle cx="1050" cy="520" r="260" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-  <rect x="88" y="96" width="64" height="64" rx="16" fill="rgba(255,255,255,0.2)"/>
-  <text x="120" y="137" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="700" font-size="24">TV</text>
-  <text x="88" y="250" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="700" font-size="56">ThreadVault</text>
-  <text x="88" y="320" fill="rgba(255,255,255,0.9)" font-family="system-ui, sans-serif" font-size="32">Organize ChatGPT, Claude, and Gemini chats</text>
-  <text x="88" y="370" fill="rgba(255,255,255,0.9)" font-family="system-ui, sans-serif" font-size="32">into folders, prompts, pins, and clean PDFs.</text>
+  <rect x="88" y="96" width="20" height="20" fill="#01f7ff"/>
+  <rect x="112" y="96" width="20" height="20" fill="#ffffff"/>
+  <rect x="136" y="120" width="20" height="20" fill="#01f7ff"/>
+  <text x="88" y="250" fill="#ffffff" font-family="Archivo, system-ui, sans-serif" font-weight="800" font-size="68">TIDY</text>
+  <text x="88" y="320" fill="rgba(255,255,255,0.92)" font-family="Archivo, system-ui, sans-serif" font-size="32">Organize ChatGPT, Claude, and Gemini chats</text>
+  <text x="88" y="370" fill="rgba(255,255,255,0.92)" font-family="Archivo, system-ui, sans-serif" font-size="32">into folders, prompts, pins, and clean PDFs.</text>
   <rect x="88" y="440" width="320" height="58" rx="29" fill="#a3e635"/>
-  <text x="248" y="477" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-weight="700" font-size="22">Local-First Chrome Extension</text>
+  <text x="248" y="477" text-anchor="middle" fill="#101116" font-family="Archivo, system-ui, sans-serif" font-weight="700" font-size="22">Local-First Chrome Extension</text>
 </svg>

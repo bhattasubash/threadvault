@@ -1,14 +1,14 @@
-# Chrome Web Store Listing — ThreadVault — AI Chat Folders, Prompts & Exporter
+# Chrome Web Store Listing — TIDY — AI Chat Folders, Prompts & Exporter
 
-> Last Updated: 2026-12-20
+> Last Updated: 2026-12-21
 
 ## Store Listing
 
 **Extension Name**
-ThreadVault — AI Chat Folders, Prompts & Exporter
+TIDY — AI Chat Folders, Prompts & Exporter
 
 **Short Description**
-Organize ChatGPT, Claude, and Gemini chats into folders, save prompts with variables, pin replies, and export cleanly.
+Keep ChatGPT, Claude, and Gemini threads tidy with folders, prompt variables, pinned replies, and Markdown or PDF exports.
 
 **Detailed Description**
 Keep all your AI conversations organized across ChatGPT, Claude, and Gemini in one clean browser side panel.
@@ -23,7 +23,7 @@ Export conversations to Markdown, JSON, or clean print-ready PDFs
 100% local-first privacy: your chats, folders, and prompts stay on your device
 
 How to use:
-1. Click the ThreadVault icon in your Chrome toolbar to open the side panel.
+1. Click the TIDY icon in your Chrome toolbar to open the side panel.
 2. Open any conversation on ChatGPT, Claude, or Gemini and click Save Chat.
 3. Organize into folders, type / in the chat box to insert prompts, or click Pin under any reply.
 
@@ -53,7 +53,7 @@ English
 | Permission | Type | Justification |
 |---|---|---|
 | `storage` | permissions | Stores the user's folders, saved chat references, prompt templates, pinned replies, highlights, and scratchpad notes locally in the browser. |
-| `sidePanel` | permissions | Displays the persistent ThreadVault workspace beside ChatGPT, Claude, and Gemini tabs. |
+| `sidePanel` | permissions | Displays the persistent TIDY workspace beside ChatGPT, Claude, and Gemini tabs. |
 | `contextMenus` | permissions | Adds right-click menu actions so users can save selected webpage text as a prompt template or highlight. |
 | `tabs` | permissions | Reads the active AI tab's title and URL when the user saves a chat or jumps back to a pinned reply. |
 | `alarms` | permissions | Automatically clears temporary confirmation badges on the toolbar icon after saving an item. |
@@ -75,4 +75,4 @@ English
 
 Exclude development-only files when creating the release ZIP:
 - Exclude `tests/`, `scripts/`, `whop-worker/`, `site/`, `assets/`, `dist/`, `wrangler.jsonc`, `package.json`, `CHROMEWEBSTORE.md`, `README.md`, `.git/`
-- Include only: `manifest.json`, `icons/`, `lib/`, `background/`, `content/`, `sidepanel/`
+- Include only: `manifest.json`, `icons/icon-16.png`, `icons/icon-48.png`, `icons/icon-128.png`, `lib/`, `background/`, `content/`, `sidepanel/`

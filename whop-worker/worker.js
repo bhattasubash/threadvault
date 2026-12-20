@@ -1,5 +1,5 @@
 /**
- * Combined Cloudflare Worker for ThreadVault:
+ * Combined Cloudflare Worker for TIDY:
  *  - Serves static marketing site & legal pages from ./site via env.ASSETS
  *  - Handles POST /api/verify to validate Whop license keys using secret WHOP_API_KEY
  *
@@ -57,7 +57,7 @@ export default {
             valid: active,
             status: membership.status,
             validUntil: membership.expires_at || membership.renewal_period_end || null,
-            product: membership.product?.title || 'ThreadVault Pro'
+            product: membership.product?.title || 'TIDY Pro'
           },
           { status: 200, headers: corsHeaders }
         );

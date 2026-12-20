@@ -1,18 +1,18 @@
 :root {
   color-scheme: light dark;
 
-  --bg-light: #f8fafc;
-  --bg-dark: #0b1120;
+  --bg-light: #f1f3f7;
+  --bg-dark: #101116;
   --surface-light: #ffffff;
-  --surface-dark: #111827;
-  --border-light: #e2e8f0;
-  --border-dark: #1f2937;
-  --text-light: #0f172a;
-  --text-dark: #f1f5f9;
-  --muted-light: #64748b;
-  --muted-dark: #94a3b8;
-  --brand-light: #4f46e5;
-  --brand-dark: #818cf8;
+  --surface-dark: #181a22;
+  --border-light: #d9dde5;
+  --border-dark: #252833;
+  --text-light: #101116;
+  --text-dark: #f1f3f7;
+  --muted-light: #606675;
+  --muted-dark: #9299a6;
+  --brand-light: #001afb;
+  --brand-dark: #01f7ff;
 
   --bg: var(--bg-light);
   --surface: var(--surface-light);
@@ -21,7 +21,7 @@
   --muted: var(--muted-light);
   --brand: var(--brand-light);
   --scrollbar-track: #e2e8f0;
-  --scrollbar-thumb: #94a3b8;
+  --scrollbar-thumb: #9299a6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -66,7 +66,7 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family: "Archivo", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
   font-size: 13px;
@@ -74,6 +74,14 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  object-fit: contain;
+  background: #ffffff;
 }
 
 .topbar {
@@ -147,7 +155,7 @@ textarea {
   text-transform: uppercase;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(79, 70, 229, 0.14);
+  background: rgba(0, 26, 251, 0.1);
   color: var(--brand);
   flex-shrink: 0;
 }
@@ -373,7 +381,7 @@ textarea {
 .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
 .btn-ghost { background: transparent; color: var(--muted); }
 .btn-danger { background: #dc2626; color: #fff; }
-.btn-pro { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; font-size: 11px; padding: 5px 10px; }
+.btn-pro { background: #101116; color: #fff; font-size: 11px; padding: 5px 10px; }
 
 .bulk-controls {
   display: flex;

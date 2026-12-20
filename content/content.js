@@ -152,8 +152,8 @@
     };
 
     await saveVaultState({ ...state, pins: [pin, ...(state.pins || [])] });
-    await chrome.runtime.sendMessage({ type: 'TV_FLASH_BADGE', text: 'PIN', color: '#4f46e5' });
-    showToast('Pinned message to ThreadVault!');
+    await chrome.runtime.sendMessage({ type: 'TV_FLASH_BADGE', text: 'PIN', color: '#001AFB' });
+    showToast('Pinned message to TIDY.');
   }
 
   async function saveHighlight(text, color) {
@@ -173,7 +173,7 @@
     };
 
     await saveVaultState({ ...state, highlights: [entry, ...(state.highlights || [])] });
-    showToast(`Saved ${color} highlight to ThreadVault!`);
+    showToast(`Saved ${color} highlight to TIDY.`);
   }
 
   // Batch pin-button injection with requestAnimationFrame to avoid blocking main thread
@@ -196,8 +196,8 @@
               const btn = document.createElement('button');
               btn.type = 'button';
               btn.className = 'tv-pin-btn';
-              btn.textContent = '📌 Pin';
-              btn.title = 'Pin this message to ThreadVault';
+              btn.textContent = 'Pin';
+              btn.title = 'Pin this message to TIDY';
               btn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 pinMessage(msg.text);
@@ -252,7 +252,7 @@
 
     const header = document.createElement('div');
     header.className = 'tv-slash-header';
-    header.textContent = 'ThreadVault Prompts (click to insert)';
+    header.textContent = 'TIDY Prompts (click to insert)';
     menu.appendChild(header);
 
     for (const p of prompts.slice(0, 8)) {
@@ -306,9 +306,9 @@
       pop.style.top = `${Math.max(12, rect.top - 40)}px`;
 
       const actions = [
-        { label: '🟡 Highlight', run: () => saveHighlight(text, 'yellow') },
-        { label: '🔵 Insight', run: () => saveHighlight(text, 'blue') },
-        { label: '📌 Pin', run: () => pinMessage(text) }
+        { label: 'Highlight', run: () => saveHighlight(text, 'yellow') },
+        { label: 'Insight', run: () => saveHighlight(text, 'blue') },
+        { label: 'Pin', run: () => pinMessage(text) }
       ];
 
       for (const act of actions) {
@@ -366,7 +366,7 @@
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     (async () => {
       if (message?.type === 'TV_TOAST') {
-        showToast(message.message || 'Saved to ThreadVault');
+        showToast(message.message || 'Saved to TIDY.');
         sendResponse({ ok: true });
         return;
       }

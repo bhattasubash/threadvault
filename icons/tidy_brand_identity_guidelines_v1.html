@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidy — Brand Identity Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2028E8; --blue-deep:#111DBB; --cyan:#00D5E7;
+  --black:#101116; --grey-900:#252833; --grey-700:#606675;
+  --grey-500:#9299A6; --grey-300:#D9DDE5; --grey-100:#F1F3F7;
+  --paper:#FFFFFF; --warm:#F7F7F2;
+  --font:"Archivo",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#E9EBEF;color:var(--black);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.toolbar{position:sticky;top:0;z-index:20;background:#111218;color:#fff;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.toolbar b{letter-spacing:.04em}.toolbar a{color:#fff;text-decoration:none;border:1px solid #555;padding:7px 12px;border-radius:3px}
+.book{max-width:1100px;margin:28px auto 60px;background:white;box-shadow:0 16px 50px #10111618}
+.page{min-height:760px;padding:58px 64px 48px;position:relative;page-break-after:always;border-bottom:1px solid #e4e5e9;overflow:hidden;background:#fff}
+.page:last-child{border:0}
+.page.dark{background:#101116;color:#fff}
+.page.grey{background:#F0F1F3}
+.page.blue{background:var(--blue);color:#fff}
+.page-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--grey-500);margin-bottom:52px}
+.dark .page-head,.blue .page-head{color:#ffffff9a}
+.page-foot{position:absolute;bottom:24px;left:64px;right:64px;display:flex;justify-content:space-between;color:#9A9EA8;font-size:9px;letter-spacing:.04em}
+.dark .page-foot,.blue .page-foot{color:#ffffff88}
+.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.dark .kicker,.blue .kicker{color:var(--cyan)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(58px,8vw,104px);line-height:.88;letter-spacing:-.075em;font-weight:800;margin:0}
+h2{font-size:42px;line-height:.98;letter-spacing:-.065em;font-weight:700;margin:12px 0 18px}
+h3{font-size:18px;line-height:1.1;letter-spacing:-.035em;margin:0 0 10px;font-weight:700}
+p{font-size:14px;line-height:1.58;color:var(--grey-700);max-width:620px;margin-bottom:14px}
+.dark p,.blue p{color:#ffffffbd}
+.small{font-size:11px;line-height:1.55;color:var(--grey-500)}
+.rule{height:3px;width:36px;background:var(--blue);margin:16px 0 22px}
+.dark .rule,.blue .rule{background:var(--cyan)}
+.cover{display:flex;flex-direction:column;justify-content:space-between;background:var(--blue);color:#fff;min-height:820px}
+.cover .logo-lock{display:flex;align-items:center;gap:17px;font-size:33px;letter-spacing:-.08em;font-weight:900}
+.symbol-placeholder{width:54px;height:54px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;color:var(--blue);font-weight:900;font-size:19px}
+.cover .cover-title{max-width:720px}
+.cover .cover-title h1{margin:25px 0}
+.cover .cover-title p{font-size:17px;max-width:470px;color:#ffffffc9}
+.cover-mark{position:absolute;right:-60px;top:155px;font-size:520px;font-weight:900;letter-spacing:-.12em;color:#ffffff0c;line-height:.8;pointer-events:none}
+.index{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.index-list{list-style:none;padding:0;margin:0}
+.index-list li{display:flex;justify-content:space-between;border-bottom:1px solid var(--grey-300);padding:13px 0;font-size:17px;letter-spacing:-.03em}
+.index-list span{font-size:11px;color:var(--grey-500);font-family:monospace}
+.columns{display:grid;grid-template-columns:230px 1fr;gap:52px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.note{border-top:1px solid var(--grey-300);padding-top:13px}
+.note strong{display:block;font-size:13px;margin-bottom:7px}
+.note p{font-size:12px;margin:0}
+.sample{background:#F5F6F8;padding:25px;min-height:150px;display:flex;align-items:center;justify-content:center}
+.sample.dark-sample{background:#111218;color:#fff}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.swatch{border:1px solid var(--grey-300)}
+.swatch-color{height:100px}
+.swatch-meta{padding:11px}
+.swatch-meta b{font-size:12px;display:block}
+.swatch-meta code{font-size:10px;color:var(--grey-500)}
+.type-big{font-size:62px;line-height:1;letter-spacing:-.075em;font-weight:800}
+.type-mid{font-size:28px;line-height:1.1;letter-spacing:-.05em;font-weight:700}
+.type-copy{font-size:14px;line-height:1.6;color:var(--grey-700)}
+.asset-box{min-height:240px;border:1px dashed #AEB4C0;background:#F7F8FA;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#777f8d}
+.logo-show{background:var(--warm);padding:40px;display:flex;align-items:center;justify-content:center;gap:25px;min-height:220px}
+.wordmark{font-size:65px;letter-spacing:-.09em;font-weight:900;color:var(--blue);line-height:1}
+.dont{color:#B3261E;font-weight:700}.do{color:#087A54;font-weight:700}
+.placement{height:190px;border:1px solid var(--grey-300);position:relative;background:#FAFAFB}
+.placement .tag{position:absolute;font-size:9px;color:#fff;background:var(--blue);padding:5px 7px}
+.placement .tl{top:12px;left:12px}.placement .tr{top:12px;right:12px}.placement .bl{bottom:12px;left:12px}
+.placement .center{top:50%;left:50%;transform:translate(-50%,-50%)}
+.competitor{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.competitor .panel{border:1px solid var(--grey-300);padding:20px}
+.bar{height:9px;background:var(--grey-300);margin:9px 0;border-radius:1px}
+.bar.bluebar{background:var(--blue);width:55%}
+.bar.short{width:42%}.bar.mid{width:72%}.bar.long{width:95%}
+.product-rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product-rhythm div{padding:17px;background:#F4F5F8;min-height:92px}
+.product-rhythm div:nth-child(1){background:var(--blue);color:white}
+.product-rhythm div:nth-child(4){background:#101116;color:white}
+.product-rhythm b{font-size:12px}.product-rhythm small{display:block;font-size:10px;color:inherit;opacity:.7;margin-top:6px}
+ul.clean{padding-left:18px;margin:10px 0;color:var(--grey-700);font-size:12px;line-height:1.65}
+@media(max-width:760px){
+ .book{margin:0}.page{padding:34px 24px 54px;min-height:unset}.page-foot{left:24px;right:24px}
+ .columns,.index,.two,.three,.competitor{grid-template-columns:1fr;gap:24px}.swatches{grid-template-columns:1fr 1fr}
+ .cover{min-height:720px}.cover-mark{font-size:300px;right:-45px}
+}
+@media print{
+ body{background:white}.toolbar{display:none}.book{margin:0;box-shadow:none;max-width:none}
+ .page{min-height:190mm;height:190mm;break-after:page;page-break-after:always}
+ @page{size:A4 landscape;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="toolbar"><b>TIDY / BRAND IDENTITY GUIDELINES</b><a href="#" onclick="window.print();return false">Print / Save PDF</a></div>
+<div class="book">
+
+<section class="page cover dark">
+ <div class="cover-mark">T</div>
+ <div class="page-head"><span>Tidy / Visual identity</span><span>Edition 01 · 2026</span></div>
+ <div class="logo-lock"><span style="border:1px solid #ffffff70;padding:13px 18px;font-size:12px;letter-spacing:.08em;font-weight:500">APPROVED LOGO ARTWORK</span></div>
+ <div class="cover-title"><div class="kicker">Brand standards</div><h1>Brand &<br>Identity<br>Guidelines</h1><p>A visual system for the Tidy symbol, wordmark, color, typography, and brand applications.</p></div>
+ <div class="page-foot"><span>TIDY · VISUAL IDENTITY</span><span>01 / 09</span></div>
+</section>
+
+<section class="page">
+ <div class="page-head"><span>Brand & identity guidelines</span><span>02 / Overview</span></div>
+ <div class="columns">
+  <div><div class="kicker">Purpose</div><h2>A consistent identity, wherever Tidy appears.</h2><div class="rule"></div><p>These guidelines define the visual expression of Tidy. They govern the supplied symbol and wordmark, their relationship, the color palette, typography, and the visual language used across brand touchpoints.</p></div>
+  <div class="index">
+   <div><p>The identity is built around a distinctive blue symbol with a small pixel motif and a heavy, custom uppercase wordmark. The symbol carries recognition at small sizes; the wordmark establishes the name clearly.</p><p>Use the original artwork as the source of truth. The examples in this document explain placement and behavior; they are not replacement master artwork. No substitute logo drawing is included.</p></div>
+   <ul class="index-list">
+    <li>Logo system <span>03</span></li><li>Logo usage <span>04</span></li><li>Color palette <span>05</span></li><li>Typography <span>06</span></li><li>Graphic elements <span>07</span></li><li>Brand applications <span>08</span></li><li>Competitive visual context <span>09</span></li>
+   </ul>
+  </div>
+ </div>
+ <div class="page-foot"><span>TIDY · VISUAL IDENTITY</span><span>02 / 09</span></div>
+</section>
+
+<section class="page">
+ <div class="page-head"><span>03 / Logo system</span><span>Primary identity assets</span></div>
+ <div class="columns">
+  <div><div class="kicker">The identity</div><h2>Symbol and wordmark.</h2><div class="rule"></div><p>Tidy has two distinct identity assets: the symbol and the custom wordmark. They may appear independently. When used together, preserve their individual proportions and give each enough space to remain legible.</p></div>
+  <div>
+   <div class="logo-show"><div class="asset-box" style="width:42%;min-height:180px"><div><b>SYMBOL ASSET</b><br><span class="small">Insert approved original symbol file</span></div></div><div class="asset-box" style="width:42%;min-height:180px"><div><b>WORDMARK ASSET</b><br><span class="small">Insert approved custom TIDY lettering</span></div></div></div>
+   <div class="two" style="margin-top:16px">
+    <div class="note"><strong>01 / Symbol</strong><p>The supplied cobalt silhouette with its pixel-face detail. Use the original asset only; no redraw or approximation is authorized.</p></div>
+    <div class="note"><strong>02 / Wordmark</strong><p>The custom, heavy uppercase TIDY lettering from the approved artwork. It must be placed as an image/vector asset, not recreated with a font.</p></div>
+   </div>
+   <div class="note" style="margin-top:24px"><strong>Primary horizontal relationship</strong><p>When a combined lockup is needed, place the symbol to the left of the wordmark. Align by optical center. Use a clear gap; do not let the symbol touch or overlap the letters. The supplied master lockup takes precedence over any recreated arrangement.</p></div>
+  </div>
+ </div>
+ <div class="page-foot"><span>TIDY · VISUAL IDENTITY</span><span>03 / 09</span></div>
+</section>
+
+<section class="page grey">
+ <div class="page-head"><span>04 / Logo usage</span><span>Clear space · placement · misuse</span></div>
+ <div class="columns">
+  <div><div class="kicker">Protection</div><h2>Give the mark room to work.</h2><div class="rule"></div><p>Keep the logo unobstructed and visually anchored. Clear space is measured from the pixel detail: use the height of one small pixel square as the minimum unit around the symbol. Increase the margin whenever the composition allows.</p></div>
+  <div>
+   <div class="two">
+    <div class="note"><strong>Minimum size</strong><p>Use the symbol only when the combined lockup becomes too small to read. Test the pixel details at actual display size. Do not publish a version where the pixel face collapses into noise.</p></div>
+    <div class="note"><strong>Placement</strong><p>Prefer top-left or bottom-left placement for the wordmark. The symbol may sit in a corner or as a centered standalone mark. Align to a clear page or layout edge.</p></div>
+   </div>
+   <div class="three" style="margin-top:25px">
+    <div><div class="placement"><span class="tag tl">WORDMARK</span></div><p class="small">Preferred: top-left anchor</p></div>
+    <div><div class="placement"><span class="tag bl">WORDMARK</span></div><p class="small">Preferred: bottom-left anchor</p></div>
+    <div><div class="placement"><span class="tag center">SYMBOL</span></div><p class="small">Standalone centered use</p></div>
+   </div>
+   <div class="two" style="margin-top:18px">
+    <div class="note"><strong class="do">Correct use</strong><p>Use approved color versions, preserve proportions, maintain clear space, and place on backgrounds with sufficient contrast.</p></div>
+    <div class="note"><strong class="dont">Incorrect use</strong><p>Do not stretch, skew, rotate, outline, add shadows, bevel, recolor individual pixels, alter the letterforms, or place the mark over visually busy low-contrast areas.</p></div>
+   </div>
+  </div>
+ </div>
+ <div class="page-foot"><span>TIDY · VISUAL IDENTITY</span><span>04 / 09</span></div>
+</section>
+
+<section class="page">
+ <div class="page-head"><span>05 / Color palette</span><span>Core colors and application</span></div>
+ <div class="columns">
+  <div><div class="kicker">Color</div><h2>Cobalt first. Pixel cyan second.</h2><div class="rule"></div><p>The identity is led by the saturated cobalt blue visible in the supplied symbol and wordmark. Cyan is reserved for the small pixel detail and occasional supporting accents. White and neutral tones provide contrast and breathing room.</p><p class="small">Digital values below are visual estimates from the supplied raster references, not color-managed values extracted from original vector artwork. Replace with sampled master-asset values before production lock.</p></div>
+  <div>
+   <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#2028E8"></div><div class="swatch-meta"><b>Tidy Cobalt</b><code>#2028E8 · provisional</code></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#00D5E7"></div><div class="swatch-meta"><b>Pixel Cyan</b><code>#00D5E7 · provisional</code></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#101116"></div><div class="swatch-meta"><b>Near Black</b><code>#101116</code></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FFFFFF;border-bottom:1px solid #ddd"></div><div class="swatch-meta"><b>White</b><code>#FFFFFF</code></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F1F3F7"></div><div class="swatch-meta"><b>Cool Light Grey</b><code>#F1F3F7</code></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#9299A6"></div><div class="swatch-meta"><b>Mid Grey</b><code>#9299A6</code></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#252833"></div><div class="swatch-meta"><b>Deep Grey</b><code>#252833</code></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F7F7F2"></div><div class="swatch-meta"><b>Warm White</b><code>#F7F7F2</code></div></div>
+   </div>
+   <div class="two" style="margin-top:24px">
+    <div class="note"><strong>Color balance</strong><p>Use white and neutral backgrounds as the default. Cobalt is the signature color, not a background for every component. Cyan remains a small accent.</p></div>
+    <div class="note"><strong>Logo contrast</strong><p>Use the cobalt logo on white or pale neutral backgrounds. Use an approved white logo variant on cobalt or dark backgrounds only if that asset exists and preserves the pixel details.</p></div>
+   </div>
+  </div>
+ </div>
+ <div class="page-foot"><span>TIDY · VISUAL IDENTITY</span><span>05 / 09</span></div>
+</section>
+
+<section class="page">
+ <div class="page-head"><span>06 / Typography</span><span>Corporate typeface and hierarchy</span></div>
+ <div class="columns">
+  <div><div class="kicker">Typography</div><h2>Archivo.</h2><div class="rule"></div><p>Archivo is the recommended brand type family for headings, body copy, and interface text. Its grotesque construction and variable width/weight range allow the supporting typography to sit naturally beside Tidy’s heavy, block-built custom wordmark without trying to imitate it.</p><p class="small">The logo lettering remains custom artwork. Never recreate the TIDY wordmark by typing the name in Archivo.</p></div>
+  <div>
+   <div class="sample" style="display:block">
+    <div class="small">DISPLAY / ARCHIVO 800</div><div class="type-big">Keep it<br>together.</div>
+   </div>
+   <div class="two" style="margin-top:14px">
+    <div class="sample" style="display:block"><div class="small">SECTION / ARCHIVO 700</div><div class="type-mid">One place for<br>your AI chats.</div></div>
+    <div class="sample" style="display:block"><div class="small">BODY / ARCHIVO 400</div><div class="type-copy">Clear, readable text for product explanations, instructions, and supporting information.</div></div>
+   </div>
+   <div class="three" style="margin-top:14px">
+    <div class="note"><strong>Display</strong><p>700–800 weight. Tight tracking. Sentence case or short uppercase labels.</p></div>
+    <div class="note"><strong>Body</strong><p>400–500 weight. Comfortable line length and open leading.</p></div>
+    <div class="note"><strong>Labels</strong><p>600–700 weight. Compact, high contrast, never overly tracked.</p></div>
+   </div>
+  </div>
+ </div>
+ <div class="page-foot"><span>TIDY · VISUAL IDENTITY</span><span>06 / 09</span></div>
+</section>
+
+<section class="page dark">
+ <div class="page-head"><span>07 / Graphic elements</span><span>Pixel language and iconography</span></div>
+ <div class="columns">
+  <div><div class="kicker">Graphic language</div><h2>Built from the pixel detail.</h2><div class="rule"></div><p>The only distinctive graphic motif is derived from the small square pixels inside the Tidy symbol. Use square modules, aligned to a consistent grid, as a subtle supporting device. The motif must never compete with the logo.</p></div>
+  <div>
+   <div class="sample dark-sample" style="min-height:240px;gap:12px;flex-wrap:wrap">
+    <div style="width:26px;height:26px;background:var(--cyan)"></div><div style="width:26px;height:26px;background:#fff"></div><div style="width:26px;height:26px;background:#ffffff28"></div><div style="width:26px;height:26px;background:var(--blue)"></div>
+    <div style="width:26px;height:26px;background:#ffffff28"></div><div style="width:26px;height:26px;background:var(--cyan)"></div><div style="width:26px;height:26px;background:#fff"></div><div style="width:26px;height:26px;background:#ffffff28"></div>
+    <div style="width:26px;height:26px;background:#fff"></div><div style="width:26px;height:26px;background:#ffffff28"></div><div style="width:26px;height:26px;background:var(--blue)"></div><div style="width:26px;height:26px;background:var(--cyan)"></div>
+   </div>
+   <div class="two" style="margin-top:18px">
+    <div class="note" style="border-color:#41434C"><strong style="color:#fff">Pixel motif</strong><p style="color:#B8BBC4">Use sparingly as a crop, divider, low-contrast background detail, or small accent. Keep square geometry and consistent spacing.</p></div>
+    <div class="note" style="border-color:#41434C"><strong style="color:#fff">Icons</strong><p style="color:#B8BBC4">Use a consistent, restrained line-icon family for functional symbols. Do not turn the logo pixel motif into a replacement icon set.</p></div>
+   </div>
+  </div>
+ </div>
+ <div class="page-foot"><span>TIDY · VISUAL IDENTITY</span><span>07 / 09</span></div>
+</section>
+
+<section class="page">
+ <div class="page-head"><span>08 / Brand applications</span><span>Marketing and product expression</span></div>
+ <div class="columns">
+  <div><div class="kicker">Application</div><h2>One identity. Two visual intensities.</h2><div class="rule"></div><p>The marketing expression may use larger fields of cobalt and a more expressive scale. The extension expression should be quieter and more utilitarian. Both must share the same logo, color values, typography, and pixel language.</p></div>
+  <div>
+   <div class="two">
+    <div><div class="sample" style="background:var(--blue);color:white;display:block;min-height:230px"><div class="small" style="color:#ffffff9c">TIDY / WEBSITE</div><div style="font-size:34px;font-weight:800;line-height:.98;letter-spacing:-.07em;margin:30px 0 14px">Your AI chats,<br>in order.</div><div style="font-size:11px;color:#ffffffbd">A bold brand moment with a clear message.</div></div><p class="small">Marketing: cobalt-led hero moments, large typography, deliberate white space, and product imagery used as proof.</p></div>
+    <div><div class="sample" style="display:block;min-height:230px;border:1px solid var(--grey-300);background:#fff"><div style="font-size:12px;font-weight:800;color:var(--blue)">TIDY</div><div class="bar long" style="margin-top:28px"></div><div class="bar mid"></div><div class="bar short"></div><div style="height:1px;background:#e1e4ea;margin:22px 0"></div><div class="bar bluebar"></div><div class="bar mid"></div><div class="bar short"></div></div><p class="small">Extension: white and cool-grey surfaces, compact typography, fine dividers, and cobalt reserved for active states.</p></div>
+   </div>
+   <div class="note" style="margin-top:22px"><strong>Layout principle</strong><p>Use a clear grid, consistent alignment, generous outer margins, and purposeful whitespace. Avoid stacking unrelated cards, decorative gradients, excessive rounded containers, and visual effects that reduce clarity.</p></div>
+  </div>
+ </div>
+ <div class="page-foot"><span>TIDY · VISUAL IDENTITY</span><span>08 / 09</span></div>
+</section>
+
+<section class="page">
+ <div class="page-head"><span>09 / Competitive visual context</span><span>Observed references · design implications</span></div>
+ <div class="columns">
+  <div><div class="kicker">Market reference</div><h2>Learn from the category. Do not copy it.</h2><div class="rule"></div><p>Superpower’s public pages communicate a broad feature set through a product-led structure. Its ChatGPT feature page uses a top product navigation, a headline and concise promise, installation actions, feature categories, and grouped feature descriptions. Its Gemini page adds user proof, product screenshots, a limitation-versus-solution comparison, feature groups, testimonials, pricing, FAQ, and a final install action.</p></div>
+  <div>
+   <div class="competitor">
+    <div class="panel"><strong style="font-size:13px">Superpower ChatGPT / feature page</strong><div class="bar long" style="margin-top:20px"></div><div class="bar mid"></div><div class="bar bluebar"></div><div style="height:30px"></div><div class="bar long"></div><div class="bar long"></div><div class="bar mid"></div><div class="bar long"></div><div class="bar short"></div><p class="small" style="margin-top:15px">Feature navigation and taxonomy; grouped capabilities make a large suite scannable.</p></div>
+    <div class="panel"><strong style="font-size:13px">Superpower Gemini / landing page</strong><div class="bar long" style="margin-top:20px"></div><div class="bar mid"></div><div class="bar bluebar"></div><div style="height:24px"></div><div class="product-rhythm"><div><b>Hero</b><small>Install CTA</small></div><div><b>Proof</b><small>Ratings / users</small></div><div><b>Comparison</b><small>Problem / solution</small></div><div><b>Pricing</b><small>FAQ / CTA</small></div></div></div>
+   </div>
+   <div class="note" style="margin-top:20px"><strong>Implication for Tidy</strong><p>Keep the communication focused and visual. Lead with one clear brand idea, show the actual product in context, and let the blue symbol and custom wordmark do the recognition work. Avoid borrowing Superpower’s feature sprawl or its specific page structure as a template.</p></div>
+   <p class="small" style="margin-top:18px">Sources: <a href="https://new.spchatgpt.com/features/" target="_blank" rel="noreferrer">Superpower ChatGPT feature page</a> · <a href="https://superpowerforai.com/Gemini/Home/" target="_blank" rel="noreferrer">Superpower for Gemini landing page</a> · <a href="https://github.com/google/fonts/tree/main/ofl/archivo" target="_blank" rel="noreferrer">Archivo typeface reference</a>.</p>
+  </div>
+ </div>
+ <div class="page-foot"><span>TIDY · VISUAL IDENTITY</span><span>09 / 09</span></div>
+</section>
+</div>
+</body>
+</html>

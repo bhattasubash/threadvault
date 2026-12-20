@@ -5,12 +5,17 @@ import {
   validateWhopKeyWithEndpoint
 } from '../lib/core.mjs';
 
-const STORAGE_KEY = 'threadvault_state';
+const STORAGE_KEY = 'tidy_state';
+const LEGACY_STORAGE_KEY = 'threadvault_state';
 const BADGE_ALARM = 'tv_clear_badge';
 
 async function getState() {
-  const result = await chrome.storage.local.get(STORAGE_KEY);
+  const result = await chrome.storage.local.get([STORAGE_KEY, LEGACY_STORAGE_KEY]);
   if (result[STORAGE_KEY]) return result[STORAGE_KEY];
+  if (result[LEGACY_STORAGE_KEY]) {
+    await chrome.storage.local.set({ [STORAGE_KEY]: result[LEGACY_STORAGE_KEY] });
+    return result[LEGACY_STORAGE_KEY];
+  }
   const initial = createInitialState();
   await chrome.storage.local.set({ [STORAGE_KEY]: initial });
   return initial;
@@ -21,7 +26,7 @@ async function setState(nextState) {
   return nextState;
 }
 
-async function flashBadge(text = 'OK', color = '#4f46e5') {
+async function flashBadge(text = 'OK', color = '#001AFB') {
   try {
     await chrome.action.setBadgeBackgroundColor({ color });
     await chrome.action.setBadgeText({ text });
@@ -67,17 +72,17 @@ chrome.runtime.onInstalled.addListener(async () => {
   await chrome.contextMenus.removeAll();
   chrome.contextMenus.create({
     id: 'tv-save-prompt',
-    title: 'Save selection as ThreadVault Prompt',
+    title: 'Save selection as TIDY Prompt',
     contexts: ['selection']
   });
   chrome.contextMenus.create({
     id: 'tv-save-highlight',
-    title: 'Save quote to ThreadVault Highlights',
+    title: 'Save quote to TIDY Highlights',
     contexts: ['selection']
   });
   chrome.contextMenus.create({
     id: 'tv-open-panel',
-    title: 'Open ThreadVault Organizer',
+    title: 'Open TIDY Organizer',
     contexts: ['page']
   });
 });
@@ -98,12 +103,12 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       const res = addPrompt(state, { title, body: selection, category: 'Web Clip' });
       if (!res.ok) {
         await flashBadge('PRO', '#d97706');
-        await notifyTabToast(tab?.id, 'Free prompt limit reached (10). Upgrade in ThreadVault!');
+        await notifyTabToast(tab?.id, 'Free prompt limit reached (10). Upgrade in TIDY.');
         return;
       }
       await setState(res.state);
       await flashBadge('+1', '#10b981');
-      await notifyTabToast(tab?.id, 'Saved selection to ThreadVault Prompts!');
+      await notifyTabToast(tab?.id, 'Saved selection to TIDY Prompts.');
     } else if (info.menuItemId === 'tv-save-highlight') {
       const next = {
         ...state,
@@ -122,8 +127,8 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
         ]
       };
       await setState(next);
-      await flashBadge('HL', '#eab308');
-      await notifyTabToast(tab?.id, 'Quote saved to ThreadVault Highlights!');
+      await flashBadge('HL', '#001AFB');
+      await notifyTabToast(tab?.id, 'Quote saved to TIDY Highlights.');
     }
   } catch (err) {
     console.error('Context menu error:', err);

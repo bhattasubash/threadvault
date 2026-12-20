@@ -61,7 +61,7 @@ test('folder management enforces free tier limits and safe recursive delete', ()
   assert.equal(res2.reason, 'FREE_LIMIT_REACHED');
 
   // Pro unlocks nested subfolders
-  state = activateProLicense(state, 'TV-PRO-2026-DEMO').state;
+  state = activateProLicense(state, 'TIDY-PRO-2026-DEMO').state;
   const sub = addFolder(state, { name: 'SEO Prompts', parentId: state.folders[2].id });
   assert.equal(sub.ok, true);
   state = sub.state;
@@ -174,13 +174,13 @@ test('exportVaultBackup and importVaultBackup safely roundtrip and reject invali
 
 test('validateWhopKeyWithEndpoint supports demo key and remote Whop worker response', async () => {
   let state = createInitialState();
-  const demo = await validateWhopKeyWithEndpoint(state, 'TV-PRO-2026-DEMO', '');
+  const demo = await validateWhopKeyWithEndpoint(state, 'TIDY-PRO-2026-DEMO', '');
   assert.equal(demo.ok, true);
   assert.equal(demo.state.pro.active, true);
 
   const mockFetch = async () => ({
     ok: true,
-    json: async () => ({ valid: true, status: 'active', product: 'ThreadVault Pro' })
+    json: async () => ({ valid: true, status: 'active', product: 'TIDY Pro' })
   });
   const live = await validateWhopKeyWithEndpoint(state, 'whop_key_12345', 'https://verify.example.workers.dev', mockFetch);
   assert.equal(live.ok, true);

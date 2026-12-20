@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>ThreadVault — AI Chat Organizer</title>
+  <title>TIDY — AI Chat Organizer</title>
   <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">TV</span>
+      <img src="../icons/icon-48.png" alt="TIDY" class="brand-logo" width="30" height="30">
       <div>
-        <h1>ThreadVault</h1>
+        <h1>TIDY</h1>
         <p class="subtitle" id="planStatus">Free Plan</p>
       </div>
     </div>
@@ -20,7 +20,7 @@
   </header>
 
   <section class="search-bar">
-    <input type="search" id="globalSearch" placeholder="Search chats, prompts, pins, highlights…" aria-label="Search ThreadVault">
+    <input type="search" id="globalSearch" placeholder="Search" aria-label="Search TIDY">
   </section>
 
   <section class="active-banner" id="activeTabBar">
@@ -35,7 +35,7 @@
     </div>
   </section>
 
-  <nav class="tabs" role="tablist" aria-label="ThreadVault sections">
+  <nav class="tabs" role="tablist" aria-label="TIDY sections">
     <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="chats">Chats</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="prompts">Prompts</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="pins">Pins &amp; Notes</button>
@@ -209,7 +209,7 @@
   <dialog id="upgradeDialog" closedby="any" aria-labelledby="upgradeDialogTitle">
     <form method="dialog" id="upgradeForm">
       <div class="dialog-head">
-        <h3 id="upgradeDialogTitle">ThreadVault Pro (via Whop)</h3>
+        <h3 id="upgradeDialogTitle">TIDY Pro (via Whop)</h3>
         <button type="button" class="icon-close" data-close-dialog="upgradeDialog" aria-label="Close">✕</button>
       </div>
       <p class="hint">Unlock unlimited folders &amp; subfolders, unlimited prompts, unlimited saved chats, Clean Print PDF &amp; JSON exports, and bulk folder exports.</p>
@@ -218,8 +218,8 @@
         <a class="btn btn-pro" id="whopCheckoutLink" href="https://whop.com/threadvault-iamsubash2064-workers-dev/threadvault-pro/" target="_blank" rel="noopener noreferrer">Buy on Whop</a>
       </div>
       <label class="field">
-        <span>Whop License Key (local test key: <code>TV-PRO-2026-DEMO</code>)</span>
-        <input type="text" id="licenseKeyInput" placeholder="Paste Whop key or TV-PRO-2026-DEMO">
+        <span>Whop License Key (local test key: <code>TIDY-PRO-2026-DEMO</code>)</span>
+        <input type="text" id="licenseKeyInput" placeholder="Paste Whop key or TIDY-PRO-2026-DEMO">
       </label>
       <label class="field">
         <span>Whop Verification Worker URL (optional for live Whop keys)</span>

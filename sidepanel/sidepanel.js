@@ -21,7 +21,8 @@ import {
   validateWhopKeyWithEndpoint
 } from '../lib/core.mjs';
 
-const STORAGE_KEY = 'threadvault_state';
+const STORAGE_KEY = 'tidy_state';
+const LEGACY_STORAGE_KEY = 'threadvault_state';
 // Default Whop Cloudflare Worker verification endpoint
 const DEFAULT_WHOP_VERIFY_URL = 'https://threadvault.iamsubash2064.workers.dev/api/verify';
 
@@ -69,11 +70,18 @@ function showToast(msg) {
 }
 
 async function loadState() {
-  const res = await chrome.storage.local.get(STORAGE_KEY);
-  state = res[STORAGE_KEY] || createInitialState();
-  if (!res[STORAGE_KEY]) {
-    await chrome.storage.local.set({ [STORAGE_KEY]: state });
+  const res = await chrome.storage.local.get([STORAGE_KEY, LEGACY_STORAGE_KEY]);
+  if (res[STORAGE_KEY]) {
+    state = res[STORAGE_KEY];
+    return;
   }
+  if (res[LEGACY_STORAGE_KEY]) {
+    state = res[LEGACY_STORAGE_KEY];
+    await chrome.storage.local.set({ [STORAGE_KEY]: state });
+    return;
+  }
+  state = createInitialState();
+  await chrome.storage.local.set({ [STORAGE_KEY]: state });
 }
 
 async function persistState(next) {
@@ -505,7 +513,7 @@ function renderPinsAndHighlights(pins, highlights) {
   if (pins.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'card';
-    empty.textContent = 'No pinned replies yet. Click "📌 Pin" under any AI message.';
+    empty.textContent = 'No pinned replies yet. Click "Pin" under any AI message.';
     el.pinList.appendChild(empty);
   } else {
     for (const pin of pins) {
@@ -629,7 +637,7 @@ el.saveCurrentChatBtn.addEventListener('click', async () => {
   }
   const chat = await extractFromActiveTab();
   if (!chat) {
-    showToast('Refresh the AI chat tab so ThreadVault can read it.');
+    showToast('Refresh the AI chat tab so TIDY can read it.');
     return;
   }
   const targetFolder = selectedFolderId !== 'all' && selectedFolderId !== 'uncategorized' ? selectedFolderId : null;
@@ -716,7 +724,7 @@ document.getElementById('upgradeForm').addEventListener('submit', async (e) => {
   const res = await validateWhopKeyWithEndpoint(state, key, workerUrl);
   if (!res.ok) {
     const msg = res.reason === 'NO_WHOP_ENDPOINT'
-      ? 'Set your Whop Verification Worker URL (or use test key TV-PRO-2026-DEMO).'
+      ? 'Set your Whop Verification Worker URL (or use test key TIDY-PRO-2026-DEMO).'
       : `License check failed: ${res.reason}`;
     showToast(msg);
     return;
@@ -727,7 +735,7 @@ document.getElementById('upgradeForm').addEventListener('submit', async (e) => {
   };
   document.getElementById('upgradeDialog').close();
   await persistState(nextState);
-  showToast('ThreadVault Pro activated!');
+  showToast('TIDY Pro activated.');
 });
 
 document.getElementById('chatNoteForm').addEventListener('submit', async () => {
@@ -750,7 +758,7 @@ document.querySelectorAll('#platformFilterRow .filter-pill').forEach((pill) => {
 });
 
 document.getElementById('backupVaultBtn').addEventListener('click', () => {
-  triggerDownload(`threadvault-backup-${new Date().toISOString().slice(0, 10)}.json`, exportVaultBackup(state), 'application/json');
+  triggerDownload(`tidy-backup-${new Date().toISOString().slice(0, 10)}.json`, exportVaultBackup(state), 'application/json');
   showToast('Vault backup downloaded!');
 });
 
@@ -793,7 +801,7 @@ el.bulkExportBtn.addEventListener('click', () => {
   if (!requirePro('Bulk Export')) return;
   const chosen = state.chats.filter((c) => selectedChatIds.has(c.id));
   if (chosen.length === 0) return;
-  triggerDownload('threadvault-bulk-export.md', exportToMarkdown(chosen), 'text/markdown');
+  triggerDownload('tidy-bulk-export.md', exportToMarkdown(chosen), 'text/markdown');
   showToast(`Exported ${chosen.length} chats.`);
 });
 

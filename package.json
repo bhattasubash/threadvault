@@ -1,9 +1,9 @@
 {
-  "name": "threadvault-extension",
+  "name": "tidy-extension",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "ThreadVault: Universal AI Chat Organizer, Prompt Manager & Exporter for ChatGPT, Claude, and Gemini",
+  "description": "TIDY: Universal AI Chat Organizer, Prompt Manager & Exporter for ChatGPT, Claude, and Gemini",
   "scripts": {
     "test": "node --test tests/*.test.mjs"
   }
