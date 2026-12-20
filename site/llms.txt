@@ -1,0 +1,15 @@
+# ThreadVault
+
+> Chrome extension for organizing ChatGPT, Claude, and Gemini conversations into folders, saving reusable prompt templates, pinning replies, and exporting chats locally.
+
+## Key Pages
+- Home: https://threadvault.pages.dev/
+- Privacy Policy: https://threadvault.pages.dev/privacy.html
+- Terms of Service: https://threadvault.pages.dev/terms.html
+
+## Pricing
+- Free Plan: $0 (up to 3 folders, 10 saved prompts, 15 saved chats, Markdown export)
+- Pro Plan: $7.99/month or $29/year via Whop (unlimited folders & subfolders, unlimited prompts & chats, JSON & clean printable PDF exports, bulk actions)
+
+## Privacy Model
+All folders, chats, prompts, pins, highlights, and notes are stored locally in the user's Chrome browser storage (`chrome.storage.local`). No chat data is sent to ThreadVault servers.

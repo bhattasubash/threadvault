@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThreadVault — AI Chat Folders, Prompts &amp; Exporter</title>
+  <meta name="description" content="Organize ChatGPT, Claude, and Gemini chats into folders, save prompts with variables, pin replies, and export Markdown or PDF locally in Chrome.">
+  <link rel="canonical" href="https://threadvault.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ThreadVault — AI Chat Folders, Prompts &amp; Exporter">
+  <meta property="og:description" content="Organize ChatGPT, Claude, and Gemini conversations into folders, reuse prompts with variables, pin answers, and export cleanly.">
+  <meta property="og:url" content="https://threadvault.pages.dev/">
+  <meta property="og:image" content="https://threadvault.pages.dev/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ThreadVault — AI Chat Folders, Prompts &amp; Exporter">
+  <meta name="twitter:description" content="Local-first Chrome extension for organizing ChatGPT, Claude, and Gemini threads.">
+  <link rel="icon" href="og-card.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ThreadVault",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Edge, Brave",
+        "description": "Chrome extension for organizing ChatGPT, Claude, and Gemini chats into folders, saving reusable prompts with variables, pinning replies, and exporting Markdown or PDF locally.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Plan",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Monthly",
+            "price": "7.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Annual",
+            "price": "29.00",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does ThreadVault send my AI conversations to external servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your folders, saved chat links, prompt templates, pinned replies, highlights, and notes stay in local Chrome storage on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI chat platforms are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ThreadVault works across ChatGPT (chatgpt.com), Claude (claude.ai), and Google Gemini (gemini.google.com) in one unified side panel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an OpenAI or Claude API key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ThreadVault runs inside your browser and uses no external AI APIs. Even the prompt optimizer sends your structured draft through your active chat tab."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Pro upgrades and license keys work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro plans ($7.99/month or $29/year) are processed securely via Whop. After checkout, paste your license key into the ThreadVault side panel to unlock unlimited folders, prompts, and PDF/JSON exports."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- HERO + NAVBAR -->
+  <section class="hero">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+          </span>
+          <span>ThreadVault</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#platforms">Platforms</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-cta-group">
+          <a class="nav-quiet-link" href="privacy.html">Privacy</a>
+          <a class="btn btn-white-outline" href="#pricing">Get ThreadVault</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container hero-content">
+      <h1 class="hero-title">
+        Organize Every AI Chat With
+        <span class="hero-inline-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+        </span>
+        ThreadVault
+      </h1>
+      <p class="hero-subtitle">
+        Group ChatGPT, Claude, and Gemini threads into folders, insert reusable prompts with variables, pin key answers, and export clean Markdown or PDFs locally.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-lime" href="#pricing">Get Pro — $29/yr</a>
+        <a class="btn btn-white-outline" href="#features">See Features</a>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-floating-card">
+          <strong>Local-First Privacy</strong>
+          <p>Chats, folders, and prompts stay inside your Chrome browser storage. Zero server tracking.</p>
+        </div>
+
+        <div class="app-window" aria-label="ThreadVault side panel preview">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span>ThreadVault Side Panel — ChatGPT, Claude &amp; Gemini</span>
+            <span>Pro Active</span>
+          </div>
+          <div class="window-grid">
+            <aside class="mock-sidebar">
+              <div class="mock-label">Folders</div>
+              <div class="mock-folder active"><span><span class="folder-dot dot-blue"></span>Work &amp; Coding</span><span>14</span></div>
+              <div class="mock-folder"><span><span class="folder-dot dot-emerald"></span>Client Research</span><span>9</span></div>
+              <div class="mock-folder"><span><span class="folder-dot dot-amber"></span>Launch Copy</span><span>6</span></div>
+            </aside>
+            <div class="mock-main">
+              <div class="mock-chat-bubble">
+                <strong>Saved Prompt: Senior Code Review</strong>
+                <div class="mock-chip-row">
+                  <span class="mock-pill">{{language}}</span>
+                  <span class="mock-pill">{{code}}</span>
+                  <span class="mock-pill">/ Slash Insert</span>
+                </div>
+              </div>
+              <div class="mock-chat-bubble ai">
+                <strong>Pinned Reply · Claude</strong>
+                <div>Verify webhook signatures with raw request bytes before parsing JSON payloads.</div>
+                <div class="mock-chip-row">
+                  <span class="mock-pill">Export Markdown</span>
+                  <span class="mock-pill">Print PDF</span>
+                  <span class="mock-pill">JSON Backup</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORTED PLATFORMS STRIP -->
+  <section class="platforms-strip" aria-label="Supported AI platforms and formats">
+    <div class="container">
+      <p class="strip-caption">Built for the AI tools and export formats you use every day</p>
+      <div class="strip-logos">
+        <span class="strip-item">ChatGPT</span>
+        <span class="strip-item">Claude</span>
+        <span class="strip-item">Google Gemini</span>
+        <span class="strip-item">Markdown</span>
+        <span class="strip-item">Print PDF</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALTERNATING FEATURE ROWS -->
+  <main>
+    <section class="features-section container" id="features">
+      <!-- Row 1 -->
+      <div class="feature-row">
+        <div class="feature-visual pastel-lavender">
+          <div class="visual-card">
+            <div class="visual-card-head">
+              <span>Folders &amp; Bulk Actions</span>
+              <span>3 platforms</span>
+            </div>
+            <div class="visual-row"><span>API Architecture · ChatGPT</span><span>Work</span></div>
+            <div class="visual-row"><span>Pricing Copy · Claude</span><span>Marketing</span></div>
+            <div class="visual-row"><span>SEO Checklist · Gemini</span><span>Research</span></div>
+          </div>
+        </div>
+        <div class="feature-copy">
+          <h2>Organize every thread across three AI tools</h2>
+          <p>Stop losing useful answers inside endless sidebars. Save conversations from ChatGPT, Claude, and Gemini into color-coded folders and nested subfolders inside one persistent side panel.</p>
+          <p>Filter saved threads by AI platform, attach private per-chat notes, or select multiple chats to move, export, or clean up in bulk.</p>
+          <a class="btn btn-outline-dark" href="#pricing">Compare plans</a>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="feature-row reverse">
+        <div class="feature-copy">
+          <h2>Reusable prompts with live {{variables}}</h2>
+          <p>Save the prompts that already work and reuse them anywhere without copying from scattered notes apps.</p>
+          <ul class="check-list">
+            <li>
+              <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Type / in ChatGPT, Claude, or Gemini to insert prompts fast</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Fill dynamic {{variable}} placeholders in an instant popup</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Right-click any webpage text to save it as a prompt or quote</span>
+            </li>
+          </ul>
+        </div>
+        <div class="feature-visual pastel-mint">
+          <div class="visual-card">
+            <div class="visual-card-head">
+              <span>Fill Prompt Variables</span>
+              <span>/ Shortcut</span>
+            </div>
+            <div class="visual-row"><span>Role</span><span>Senior PM</span></div>
+            <div class="visual-row"><span>Audience</span><span>Solo Founders</span></div>
+            <div class="visual-row"><span>Output</span><span>Checklist</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="feature-row">
+        <div class="feature-visual pastel-sky">
+          <div class="visual-card">
+            <div class="visual-card-head">
+              <span>Pins, Highlights &amp; Export</span>
+              <span>Local JSON</span>
+            </div>
+            <div class="visual-row"><span>Pinned Reply · Jump Back</span><span>ChatGPT</span></div>
+            <div class="visual-row"><span>Yellow Highlight · Quote</span><span>Claude</span></div>
+            <div class="visual-row"><span>Clean PDF &amp; Markdown Export</span><span>Ready</span></div>
+          </div>
+        </div>
+        <div class="feature-copy">
+          <h2>Pin key answers and export clean docs</h2>
+          <p>Long threads bury your best code snippets and decisions. Pin any reply with one click, highlight important lines, and search across everything instantly.</p>
+          <ul class="check-list">
+            <li>
+              <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Jump directly back to pinned answers inside long chats</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Export clean Markdown, structured JSON, or print-ready PDFs</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Download or restore your full vault backup as JSON anytime</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MID-PAGE BLUE TRIO BANNER -->
+    <section class="blue-trio-banner">
+      <div class="container">
+        <h2>Three workflows built for daily AI users</h2>
+        <div class="trio-grid">
+          <article class="trio-card">
+            <div class="trio-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+            </div>
+            <h3>Nested folders and search</h3>
+            <p>Keep client work, coding threads, and research organized with platform filters and instant search.</p>
+          </article>
+          <article class="trio-card">
+            <div class="trio-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3>Slash prompts and optimizer</h3>
+            <p>Reuse templates with variables and refine drafts using your own active AI tab with zero API costs.</p>
+          </article>
+          <article class="trio-card">
+            <div class="trio-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            </div>
+            <h3>Clean local exports</h3>
+            <p>Turn messy AI conversations into shareable Markdown, JSON backups, or print-ready PDFs in one click.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION (Required for Whop Storefront Review) -->
+    <section class="pricing-section container" id="pricing">
+      <div class="section-header-center">
+        <h2>Simple, transparent pricing</h2>
+        <p>Start free with local folders, prompts, and Markdown export. Upgrade via Whop when you need unlimited storage and PDF/JSON exports.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Free</div>
+          <div class="price-amount">$0 <span>forever</span></div>
+          <ul class="check-list">
+            <li>Up to 3 folders &amp; 15 saved chats</li>
+            <li>Up to 10 prompt templates with {{variables}}</li>
+            <li>Unlimited pinned replies &amp; highlights</li>
+            <li>Markdown export &amp; JSON vault backup</li>
+          </ul>
+          <a class="btn btn-outline-dark" href="#faq">Included in Chrome</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-tier">Pro (via Whop)</div>
+          <div class="price-amount">$7.99 <span>/ month or $29 / year</span></div>
+          <ul class="check-list">
+            <li>Unlimited folders, nested subfolders &amp; chats</li>
+            <li>Unlimited prompt templates &amp; slash access</li>
+            <li>Clean Print / PDF &amp; structured JSON exports</li>
+            <li>Bulk folder export &amp; multi-chat management</li>
+          </ul>
+          <a class="btn btn-blue" href="https://whop.com" target="_blank" rel="noopener noreferrer">Upgrade on Whop</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST PRODUCT PRINCIPLE QUOTE -->
+    <section class="quote-section container" aria-label="Product philosophy">
+      <div class="quote-box">
+        <svg class="quote-mark" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2H5v2h1a4 4 0 0 0 4-4V9a2 2 0 0 0-2-2Zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2h-1v2h1a4 4 0 0 0 4-4V9a2 2 0 0 0-2-2Z"/></svg>
+        <blockquote>
+          “Your AI chat history belongs on your own device. ThreadVault keeps every folder, prompt, pin, and note in local browser storage without sending conversations to third-party servers.”
+        </blockquote>
+        <div class="quote-author">ThreadVault · Local-first Chrome Extension</div>
+      </div>
+    </section>
+
+    <!-- 3x3 COMPATIBILITY TILE GRID -->
+    <section class="integrations-section container" id="platforms">
+      <div class="integrations-grid">
+        <div class="integrations-copy">
+          <h2>Works across your favorite AI workspaces</h2>
+          <p>Switch between ChatGPT, Claude, and Google Gemini without losing your folder tree, prompt templates, or saved research notes.</p>
+          <a class="btn btn-lime" href="#pricing">Get ThreadVault</a>
+        </div>
+        <div class="tile-grid" aria-label="Supported tools and formats">
+          <div class="app-tile"><span>ChatGPT</span></div>
+          <div class="app-tile"><span>Claude</span></div>
+          <div class="app-tile"><span>Gemini</span></div>
+          <div class="app-tile"><span>Chrome</span></div>
+          <div class="app-tile"><span>Edge</span></div>
+          <div class="app-tile"><span>Markdown</span></div>
+          <div class="app-tile"><span>PDF</span></div>
+          <div class="app-tile"><span>JSON</span></div>
+          <div class="app-tile"><span>Whop</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <h2>Frequently asked questions</h2>
+          <p>Clear answers on local storage privacy, supported platforms, and Whop licensing.</p>
+        </div>
+
+        <div class="accordion" aria-label="FAQ">
+          <details open>
+            <summary>Does ThreadVault send my AI conversations to external servers?</summary>
+            <div class="faq-answer">
+              <p>No. Your folders, saved chat links, prompt templates, pinned replies, highlights, and notes stay in local Chrome storage on your device.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Which AI chat platforms are supported?</summary>
+            <div class="faq-answer">
+              <p>ThreadVault works across ChatGPT (chatgpt.com), Claude (claude.ai), and Google Gemini (gemini.google.com) in one unified side panel.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Do I need an OpenAI or Claude API key?</summary>
+            <div class="faq-answer">
+              <p>No. ThreadVault runs inside your browser and uses no external AI APIs. Even the prompt optimizer sends your structured draft through your active chat tab.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do Pro upgrades and license keys work?</summary>
+            <div class="faq-answer">
+              <p>Pro plans ($7.99/month or $29/year) are processed securely via Whop. After checkout, paste your license key into the ThreadVault side panel to unlock unlimited folders, prompts, and PDF/JSON exports.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DARK CHARCOAL CTA + FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <h2>Keep every AI conversation organized with ThreadVault</h2>
+        <a class="btn btn-lime" href="#pricing">Get ThreadVault</a>
+      </div>
+
+      <div class="footer-links-grid">
+        <div class="footer-brand">
+          <a class="site-logo" href="index.html">
+            <span class="logo-mark" aria-hidden="true">TV</span>
+            <span>ThreadVault</span>
+          </a>
+          <p>Local-first folders, prompt templates, pins, and clean exports for ChatGPT, Claude, and Gemini.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#platforms">Supported Sites</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Platforms</h3>
+          <ul>
+            <li><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT</a></li>
+            <li><a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude</a></li>
+            <li><a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Google Gemini</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Legal &amp; Billing</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="https://whop.com" target="_blank" rel="noopener noreferrer">Whop Checkout</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ThreadVault. Built for Chrome, Edge, and Chromium browsers.</span>
+        <span>Local-first storage · Zero AI API tracking</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
