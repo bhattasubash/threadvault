@@ -79,6 +79,14 @@
           },
           {
             "@type": "Question",
+            "name": "How do I install TIDY before Chrome Web Store release?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download tidy-extension.zip directly from this page, unzip the folder, open chrome://extensions, turn on Developer mode, click Load unpacked, and select the extracted folder."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How do Pro upgrades and license keys work?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -110,6 +118,7 @@
           </button>
 
           <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="#install">Install</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#platforms">Platforms</a></li>
             <li><a href="#pricing">Pricing</a></li>
@@ -119,7 +128,7 @@
 
         <div class="header-cta-group">
           <a class="nav-quiet-link" href="privacy.html">Privacy</a>
-          <a class="btn btn-white-outline" href="#pricing">Get TIDY</a>
+          <a class="btn btn-white-outline" href="#install">Download Free</a>
         </div>
       </div>
     </header>
@@ -136,8 +145,8 @@
         Group ChatGPT, Claude, and Gemini threads into folders, insert reusable prompts with variables, pin key answers, and export clean Markdown or PDFs locally.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-lime" href="#pricing">Get Pro — $29/yr</a>
-        <a class="btn btn-white-outline" href="#features">See Features</a>
+        <a class="btn btn-lime" href="downloads/tidy-extension.zip" download="tidy-extension.zip">Download Extension (.zip)</a>
+        <a class="btn btn-white-outline" href="#install">How to Install (6 Steps)</a>
       </div>
 
       <div class="hero-stage">
@@ -202,6 +211,88 @@
 
   <!-- ALTERNATING FEATURE ROWS -->
   <main>
+    <!-- DIRECT DOWNLOAD & VISUAL INSTALL GUIDE -->
+    <section class="install-section container" id="install" aria-labelledby="installHeading">
+      <div class="section-header-center">
+        <span class="install-eyebrow">Direct Browser Release · Chrome Web Store Coming Next Month</span>
+        <h2 id="installHeading">Download &amp; install TIDY in 60 seconds</h2>
+        <p>Download the complete extension ZIP directly below, unzip the folder once, and load it into Chrome, Edge, or Brave using the 6 visual steps.</p>
+        <div class="install-download-bar">
+          <a class="btn btn-blue" href="downloads/tidy-extension.zip" download="tidy-extension.zip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Download tidy-extension.zip (v1.0.0)</span>
+          </a>
+          <span class="install-note">First extract the ZIP folder on your computer, then pick the extracted folder in Step 5.</span>
+        </div>
+      </div>
+
+      <div class="install-guide-grid">
+        <div class="install-steps-list" role="tablist" aria-label="Chrome installation steps">
+          <button type="button" class="install-step-btn active" role="tab" aria-selected="true" data-step="1" data-img="assets/install/step-1.png" data-alt="Chrome toolbar showing red circle and arrow pointing to the Extensions puzzle icon" data-caption="Click the puzzle-piece Extensions icon at the top-right of Chrome.">
+            <span class="step-num">1</span>
+            <span class="step-copy">
+              <strong>Open the Extensions menu</strong>
+              <span>Click the puzzle icon in Chrome's top-right toolbar.</span>
+            </span>
+          </button>
+
+          <button type="button" class="install-step-btn" role="tab" aria-selected="false" data-step="2" data-img="assets/install/step-2.png" data-alt="Chrome Extensions menu with arrow and highlight on Manage extensions" data-caption="Click Manage extensions at the bottom of the dropdown.">
+            <span class="step-num">2</span>
+            <span class="step-copy">
+              <strong>Click Manage extensions</strong>
+              <span>Open Chrome's extension manager from the dropdown menu.</span>
+            </span>
+          </button>
+
+          <button type="button" class="install-step-btn" role="tab" aria-selected="false" data-step="3" data-img="assets/install/step-3.png" data-alt="Extensions page highlighting Developer mode toggle in the top-right corner" data-caption="Switch Developer mode ON in the top-right corner.">
+            <span class="step-num">3</span>
+            <span class="step-copy">
+              <strong>Turn on Developer mode</strong>
+              <span>Flip the Developer mode toggle in the top-right corner.</span>
+            </span>
+          </button>
+
+          <button type="button" class="install-step-btn" role="tab" aria-selected="false" data-step="4" data-img="assets/install/step-4.png" data-alt="Extensions page highlighting Load unpacked button in the top-left corner" data-caption="Click Load unpacked in the top-left action bar.">
+            <span class="step-num">4</span>
+            <span class="step-copy">
+              <strong>Click Load unpacked</strong>
+              <span>Use the top-left Load unpacked button once Developer mode is on.</span>
+            </span>
+          </button>
+
+          <button type="button" class="install-step-btn" role="tab" aria-selected="false" data-step="5" data-img="assets/install/step-5.png" data-alt="Folder picker highlighting the extracted TIDY folder and Select Folder button" data-caption="Unzip tidy-extension.zip first, select the extracted folder (shown as Tiddy), and click Select Folder.">
+            <span class="step-num">5</span>
+            <span class="step-copy">
+              <strong>Pick the unzipped folder</strong>
+              <span>Highlight your extracted folder (where manifest.json lives) and click Select Folder.</span>
+            </span>
+          </button>
+
+          <button type="button" class="install-step-btn" role="tab" aria-selected="false" data-step="6" data-img="assets/install/step-6.png" data-alt="Extensions page showing TIDY installed and enabled" data-caption="TIDY is ready! Pin it to your toolbar and click it on ChatGPT, Claude, or Gemini.">
+            <span class="step-num">6</span>
+            <span class="step-copy">
+              <strong>Pin TIDY &amp; launch</strong>
+              <span>Confirm TIDY is enabled, pin it, and open the Side Panel on any AI chat.</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="install-stage-card">
+          <div class="install-stage-bar">
+            <span class="install-stage-badge" id="installStageBadge">Step 1 of 6</span>
+            <div class="install-stage-nav">
+              <button type="button" class="stage-nav-btn" id="installPrevBtn" aria-label="Previous step">Prev</button>
+              <button type="button" class="stage-nav-btn" id="installNextBtn" aria-label="Next step">Next</button>
+            </div>
+          </div>
+          <figure class="install-figure">
+            <img id="installPreviewImg" src="assets/install/step-1.png" alt="Chrome toolbar showing red circle and arrow pointing to the Extensions puzzle icon" loading="eager">
+            <figcaption id="installPreviewCaption">Click the puzzle-piece Extensions icon at the top-right of Chrome.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="features-section container" id="features">
       <div class="feature-row">
         <div class="feature-visual pastel-lavender">
@@ -334,7 +425,7 @@
             <li>Unlimited pinned replies &amp; highlights</li>
             <li>Markdown export &amp; JSON vault backup</li>
           </ul>
-          <a class="btn btn-outline-dark" href="#faq">Included in Chrome</a>
+          <a class="btn btn-outline-dark" href="downloads/tidy-extension.zip" download="tidy-extension.zip">Download Free (.zip)</a>
         </div>
         <div class="price-card featured">
           <div class="price-tier">TIDY Pro (via Whop)</div>
@@ -411,6 +502,12 @@
             </div>
           </details>
           <details>
+            <summary>How do I install TIDY before it launches on the Chrome Web Store?</summary>
+            <div class="faq-answer">
+              <p>Click <strong>Download Extension (.zip)</strong> above, unzip the file on your computer, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the extracted folder. All 6 visual screenshots are shown in the <a href="#install">Install Guide</a> above.</p>
+            </div>
+          </details>
+          <details>
             <summary>How do Pro upgrades and license keys work?</summary>
             <div class="faq-answer">
               <p>Pro plans ($7.99/month or $29/year) are processed securely via Whop. After checkout, paste your license key into the TIDY side panel to unlock unlimited folders, prompts, and PDF/JSON exports.</p>
@@ -426,7 +523,7 @@
     <div class="container">
       <div class="footer-cta">
         <h2>Keep every AI conversation organized with TIDY</h2>
-        <a class="btn btn-lime" href="#pricing">Get TIDY</a>
+        <a class="btn btn-lime" href="downloads/tidy-extension.zip" download="tidy-extension.zip">Download Extension (.zip)</a>
       </div>
 
       <div class="footer-links-grid">
@@ -442,6 +539,7 @@
         <div class="footer-col">
           <h3>Product</h3>
           <ul>
+            <li><a href="#install">Install Guide</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#platforms">Supported Sites</a></li>
             <li><a href="#pricing">Pricing</a></li>
